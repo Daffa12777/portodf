@@ -1,0 +1,205 @@
+/* ============================================
+   PROJECTS SECTION — Updated style
+   ============================================ */
+
+.projects {
+  background: var(--color-bg);
+}
+
+.projects-header {
+  text-align: center;
+  margin-bottom: var(--space-3xl);
+}
+
+.projects-header .section-title {
+  margin-bottom: var(--space-md);
+}
+
+.projects-header .title-accent {
+  display: block;
+  width: 40px;
+  height: 4px;
+  background: var(--color-accent);
+  border-radius: 2px;
+  margin: var(--space-md) auto 0;
+}
+
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: var(--space-lg);
+}
+
+.project-card {
+  overflow: hidden;
+  cursor: default;
+}
+
+/* Project Thumbnail */
+.project-thumbnail {
+  width: 100%;
+  height: 200px;
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+}
+
+.project-thumbnail-bg {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 3rem;
+  transition: transform var(--transition-slow);
+  position: relative;
+}
+
+.project-card:hover .project-thumbnail-bg {
+  transform: scale(1.05);
+}
+
+.project-thumbnail-bg.gradient-1 {
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+}
+
+.project-thumbnail-bg.gradient-2 {
+  background: linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%);
+}
+
+.project-thumbnail-bg.gradient-3 {
+  background: linear-gradient(135deg, #000428 0%, #004e92 100%);
+}
+
+.project-thumbnail-bg.gradient-4 {
+  background: linear-gradient(135deg, #1a1a1a 0%, #2d4a22 50%, #1a3a1a 100%);
+}
+
+.project-category-badge {
+  position: absolute;
+  top: var(--space-md);
+  left: var(--space-md);
+  padding: 6px 14px;
+  border-radius: var(--radius-full);
+  font-size: var(--font-size-xs);
+  font-weight: 600;
+  color: #FFFFFF;
+  z-index: 2;
+}
+
+.project-category-badge.ml { background: rgba(0, 113, 227, 0.85); }
+.project-category-badge.cv { background: rgba(139, 92, 246, 0.85); }
+.project-category-badge.ds { background: rgba(16, 185, 129, 0.85); }
+
+.project-thumbnail-icon {
+  color: rgba(255, 255, 255, 0.15);
+}
+
+.project-thumbnail-icon svg {
+  width: 80px;
+  height: 80px;
+}
+
+/* Project Meta Badges */
+.project-meta {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-sm);
+  flex-wrap: wrap;
+}
+
+.project-type-badge {
+  font-size: 0.7rem;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: var(--radius-full);
+  background: var(--color-badge-bg);
+  color: var(--color-accent);
+  border: 1px solid var(--color-accent);
+  letter-spacing: 0.03em;
+}
+
+.project-lab-badge {
+  font-size: 0.7rem;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: var(--radius-full);
+  background: rgba(255, 149, 0, 0.1);
+  color: #ff9500;
+  border: 1px solid rgba(255, 149, 0, 0.3);
+  letter-spacing: 0.03em;
+}
+
+/* Project Content */
+.project-content {
+  padding: var(--space-xl);
+}
+
+.project-title {
+  font-size: var(--font-size-xl);
+  font-weight: 700;
+  color: var(--color-text-primary);
+  margin-bottom: var(--space-sm);
+  letter-spacing: -0.01em;
+}
+
+.project-description {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+  line-height: 1.6;
+  margin-bottom: var(--space-md);
+}
+
+.project-stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: var(--space-lg);
+}
+
+.project-stack .chip {
+  font-size: var(--font-size-xs);
+  padding: 4px 10px;
+}
+
+.project-links {
+  display: flex;
+  gap: var(--space-md);
+}
+
+.project-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  color: var(--color-accent);
+  transition: all var(--transition-fast);
+}
+
+.project-link:hover {
+  gap: 10px;
+}
+
+.project-link svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .projects-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .project-thumbnail {
+    height: 160px;
+  }
+
+  .project-content {
+    padding: var(--space-lg);
+  }
+}
