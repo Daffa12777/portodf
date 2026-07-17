@@ -39,7 +39,6 @@ export default function Research() {
               {education.map((item, i) => (
                 <div key={i} className="timeline-item">
                   <div className="timeline-dot" />
-                  <div className="timeline-date">{item.year}</div>
                   <div className="timeline-title">{item.school}</div>
                   <div className="timeline-desc">{item.desc}</div>
                 </div>

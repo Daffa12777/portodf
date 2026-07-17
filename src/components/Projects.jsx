@@ -95,6 +95,20 @@ export default function Projects() {
             </div>
           ))}
         </div>
+
+        <div className="reveal" style={{ textAlign: 'center', marginTop: '2.5rem' }}>
+          <p style={{ marginBottom: '8px', fontSize: '0.875rem', fontWeight: 600, color: 'var(--color-accent)', textTransform: 'uppercase', letterSpacing: '0.1em' }}>Machine Learning</p>
+          <a
+            href="https://drive.google.com/drive/folders/1fIWFppWu-aprgCApA4zf7RRVc24VuZy8"
+            className="btn btn-dark"
+            target="_blank"
+            rel="noopener noreferrer"
+            style={{ display: 'inline-flex' }}
+          >
+            Lihat Porto
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14M12 5l7 7-7 7" /></svg>
+          </a>
+        </div>
       </div>
     </section>
   );
