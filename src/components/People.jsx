@@ -1,67 +1,84 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { photos } from '../data';
-import { calm } from '../motion';
+import { calm, usePaused } from '../motion';
 
-// On wide screens the photos travel sideways while the page scrolls down.
-// On phones, and for visitors who prefer less motion, it is a row to swipe.
+const base = `${import.meta.env.BASE_URL}photos/`;
+const SPEED = calm ? 22 : 48; // pixels per second
+
+// The photos drift sideways by themselves in an endless row. It is a normal scroll area,
+// so swiping, trackpads and arrow keys work too, and any of those make it wait a moment.
 export default function People() {
-  const section = useRef(null);
-  const track = useRef(null);
+  const view = useRef(null);
+  const allPaused = usePaused();
+  const [held, setHeld] = useState(false);
+  const stopped = allPaused || held;
 
   useEffect(() => {
-    const wide = window.matchMedia('(min-width: 821px) and (min-height: 600px)');
-    const el = section.current;
+    const el = view.current;
     let frame = 0;
-    let near = false;
-    let shown = 0;
-    let distance = 0;
+    let last = 0;
+    let x = el.scrollLeft;
+    let resumeAt = 0;
+    let hovering = false;
 
-    const measure = () => {
-      const on = wide.matches && !calm;
-      el.classList.toggle('pinned', on);
-      distance = on ? Math.max(0, track.current.scrollWidth - document.documentElement.clientWidth) : 0;
-      el.style.height = on ? `${window.innerHeight + distance}px` : '';
-      if (!on) track.current.style.transform = '';
+    const step = (now) => {
+      frame = requestAnimationFrame(step);
+      const dt = Math.min(0.05, (now - last) / 1000);
+      last = now;
+      const loop = el.firstElementChild.children[photos.length].offsetLeft - el.firstElementChild.children[0].offsetLeft;
+      if (stopped || hovering || now < resumeAt) x = el.scrollLeft;
+      else x += SPEED * dt;
+      if (x >= loop) x -= loop;
+      if (Math.abs(x - el.scrollLeft) > 0.4) el.scrollLeft = x;
     };
-    const tick = () => {
-      if (distance) {
-        const goal = Math.min(1, Math.max(0, -el.getBoundingClientRect().top / distance));
-        shown += (goal - shown) * 0.12;
-        if (Math.abs(goal - shown) < 0.0004) shown = goal;
-        track.current.style.transform = `translate3d(${-shown * distance}px, 0, 0)`;
-        track.current.style.setProperty('--shift', shown.toFixed(4));
-      }
-      if (near) frame = requestAnimationFrame(tick);
-    };
+    const wait = () => { resumeAt = performance.now() + 2500; };
+    const enter = (e) => { if (e.pointerType === 'mouse') hovering = true; };
+    const leave = () => { hovering = false; };
     const observer = new IntersectionObserver(([entry]) => {
       cancelAnimationFrame(frame);
-      near = entry.isIntersecting;
-      if (near) frame = requestAnimationFrame(tick);
-    }, { rootMargin: '200px' });
+      last = performance.now();
+      if (entry.isIntersecting) frame = requestAnimationFrame(step);
+    });
 
-    measure();
     observer.observe(el);
-    window.addEventListener('resize', measure);
+    const waits = ['wheel', 'touchstart', 'touchmove', 'keydown'];
+    waits.forEach((type) => el.addEventListener(type, wait, { passive: true }));
+    el.addEventListener('pointerenter', enter);
+    el.addEventListener('pointerleave', leave);
     return () => {
       cancelAnimationFrame(frame);
       observer.disconnect();
-      window.removeEventListener('resize', measure);
+      waits.forEach((type) => el.removeEventListener(type, wait));
+      el.removeEventListener('pointerenter', enter);
+      el.removeEventListener('pointerleave', leave);
     };
-  }, []);
+  }, [stopped]);
 
   return (
-    <section className="people" id="people" ref={section}>
-      <div className="people-view">
-        <h2 className="wrap" data-reveal="title">People and events</h2>
-        <div className="track-view" tabIndex="0" role="group" aria-label="Photos, scroll sideways">
-          <div className="track" ref={track}>
-            {photos.map((p) => (
-              <figure key={p.file} style={{ '--ratio': p.width / p.height }}>
-                <div><img src={`${import.meta.env.BASE_URL}photos/${p.file}`} width={p.width} height={p.height} loading="lazy" alt={p.alt} /></div>
+    <section className="people" id="people">
+      <div className="wrap people-head">
+        <h2 data-reveal="title">People and events</h2>
+        <button type="button" onClick={() => setHeld(!held)}>{held ? 'Play slideshow' : 'Pause slideshow'}</button>
+      </div>
+      <div className="track-view" ref={view} tabIndex="0" role="group" aria-label="Photos, scroll sideways">
+        <div className="track">
+          {[...photos, ...photos].map((p, i) => {
+            const copy = i >= photos.length;
+            return (
+              <figure key={`${p.file}-${copy}`} style={{ '--ratio': p.width / p.height }} aria-hidden={copy || undefined}>
+                <img
+                  src={`${base}${p.file}`}
+                  srcSet={`${base}${p.file} 1280w, ${base}${p.file.replace('.webp', '@2x.webp')} 2400w`}
+                  sizes={`(max-width: 820px) 100vw, ${Math.round((p.width / p.height) * 60)}vh`}
+                  width={p.width}
+                  height={p.height}
+                  loading="lazy"
+                  alt={copy ? '' : p.alt}
+                />
                 <figcaption><strong>{p.title}</strong> {p.text}</figcaption>
               </figure>
-            ))}
-          </div>
+            );
+          })}
         </div>
       </div>
     </section>

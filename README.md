@@ -23,7 +23,7 @@ npm run dev
 | Water, light and reflections shared by both scenes | `src/three/kit.js` |
 | HMAC simulation | `src/hmac.js` (checks), `src/three/verify.js` (3D), `src/components/HmacDemo.jsx` |
 | Animation of one federated training round (Remotion) | `src/components/FederatedFilm.jsx` |
-| Technology logos | `src/icons.jsx` |
+| Technology logos, childhood game icons | `src/icons.jsx`, `src/components/PixelIcon.jsx` |
 | Scroll entrances, pause button, calmer mode | `src/motion.js` |
 | Colours and layout | `src/index.css` |
 

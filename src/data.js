@@ -119,3 +119,12 @@ export const tools = [
   'Python', 'C', 'PyTorch', 'scikit-learn', 'OpenCV', 'YOLO', 'Pandas', 'NumPy',
   'FastAPI', 'Streamlit', 'Google Colab', 'Git', 'GitHub', 'Ubuntu', 'Raspberry Pi', 'ESP32',
 ];
+
+// Games from childhood, each with its pixel icon from src/components/PixelIcon.jsx
+export const childhood = [
+  ['PlayStation 2', 'pad'],
+  ['GTA San Andreas', 'car'],
+  ['FIFA', 'ball'],
+  ['Pou', 'bowl'],
+  ['Clash of Clans', 'tower'],
+];

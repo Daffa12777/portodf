@@ -1,16 +1,17 @@
-import { roles, links, tools } from '../data';
+import { roles, links, tools, childhood } from '../data';
 import { Logo } from '../icons';
 import Accordion from './Accordion';
+import PixelIcon from './PixelIcon';
+import PixelPhoto from './PixelPhoto';
+
+const photo = (name) => `${import.meta.env.BASE_URL}photos/${name}.webp`;
 
 export default function About() {
   return (
     <section className="about wrap" id="about">
       <div className="about-intro">
-        <div data-reveal="image">
-          <img src={`${import.meta.env.BASE_URL}photos/daffa.webp`} width="522" height="702" loading="lazy" alt="Daffa at night on a road between tea fields" />
-        </div>
+        <h2 data-reveal="title">About me</h2>
         <div data-reveal="rise">
-          <h2>About me</h2>
           <p className="lead">
             I&apos;m from Kuningan, at the foot of Mount Ciremai, and I study Telecommunication
             Engineering at Telkom University in Bandung.
@@ -28,14 +29,33 @@ export default function About() {
         </div>
       </div>
 
-      <h3 data-reveal="title">Tools I work with</h3>
-      <ul className="tools" data-reveal="cells">
-        {tools.map((name, i) => (
-          <li key={name} style={{ '--i': i }}><Logo name={name} size={38} color />{name}</li>
-        ))}
-      </ul>
+      <div className="era">
+        <PixelPhoto src={photo('daffa-then')} alt="Daffa as a small boy, holding a microphone at a party" />
+        <div>
+          <h3 data-reveal="title">Then</h3>
+          <p data-reveal="rise">My first skills came from a controller and a phone screen.</p>
+          <ul className="tools games" data-reveal="cells">
+            {childhood.map(([name, icon], i) => (
+              <li key={name} style={{ '--i': i }}><PixelIcon name={icon} />{name}</li>
+            ))}
+          </ul>
+        </div>
+      </div>
 
-      <h3 data-reveal="title">Experience and education</h3>
+      <div className="era">
+        <PixelPhoto src={photo('daffa-now')} from={photo('daffa-then')} alt="Daffa today, at night on a road between tea fields" />
+        <div>
+          <h3 data-reveal="title">Now</h3>
+          <p data-reveal="rise">These are the tools I build with today.</p>
+          <ul className="tools" data-reveal="cells">
+            {tools.map((name, i) => (
+              <li key={name} style={{ '--i': i }}><Logo name={name} size={36} color />{name}</li>
+            ))}
+          </ul>
+        </div>
+      </div>
+
+      <h3 className="roles-title" data-reveal="title">Experience and education</h3>
       <ul className="folds">
         {roles.map((group, i) => (
           <Accordion key={group.org} heading={group.org} startOpen={i === 0}>
