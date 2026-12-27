@@ -76,7 +76,7 @@ export function waterEnvironment(renderer) {
   return target.texture;
 }
 
-const causticsGlsl = `
+export const causticsGlsl = `
   float caustics(vec2 uv, float time) {
     vec2 p = mod(uv * 6.2831, 6.2831) - 250.0;
     vec2 i = p;

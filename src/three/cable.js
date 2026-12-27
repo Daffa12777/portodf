@@ -1,7 +1,8 @@
 import * as THREE from 'three';
 import {
-  add, box, canvasTexture, createRenderer, cyl, dispose, ease, governor, plankton, seeded, underwater, visibleLoop, waterBackdrop, waterEnvironment,
+  add, box, canvasTexture, createRenderer, cyl, dispose, ease, governor, plankton, seeded, underwater, visibleLoop, waterEnvironment,
 } from './kit';
+import { createSea } from './sea';
 
 // A submarine fibre-optic cable, cut open layer by layer. The cable runs along x.
 const CUT = { jacket: 0, armour: 2.1, sheath: 3.3, copper: 4.35, strand: 5.35, tube: 6.2, fibres: 5.9 };
@@ -216,7 +217,7 @@ export function createCable(canvas, { calm = false, manual = false, onTooSlow } 
   scene.environment = waterEnvironment(renderer);
   scene.environmentIntensity = 0.85;
   scene.fog = new THREE.FogExp2('#06303f', 0.016);
-  const backdrop = waterBackdrop(scene, time);
+  const sea = createSea(scene, time, small);
   plankton(scene, time, small ? 160 : 340, [34, 20, 16]);
 
   const key = new THREE.DirectionalLight('#eafcff', 2.4);
@@ -279,6 +280,11 @@ export function createCable(canvas, { calm = false, manual = false, onTooSlow } 
     const dist = (portrait ? 35 : mid ? 26 : 23) - scroll * 5;
     camera.position.set(pointer.sx * 2.1 + scroll * 3, 0.6 - pointer.sy * 1.3 + scroll * 1.4, dist);
     camera.lookAt(portrait ? 0.2 : 0.4 + scroll * 2.5, scroll * 0.6, 0);
+    sea.floor.position.y = portrait ? -9.4 : -5.6;
+    sea.uniforms.uClear.value = dist - 7;
+    // On phones the light sits further off, so the text over it stays readable.
+    sea.uniforms.uSun.value.set(portrait ? 1.1 : 0.74, portrait ? 1.16 : 1.08);
+    sea.update(camera);
     renderer.render(scene, camera);
   }
 
@@ -288,7 +294,8 @@ export function createCable(canvas, { calm = false, manual = false, onTooSlow } 
     if (!w || !h) return;
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
-    backdrop.uniforms.uAspect.value = camera.aspect;
+    sea.uniforms.uAspect.value = camera.aspect;
+    renderer.getDrawingBufferSize(sea.uniforms.uRes.value);
     camera.updateProjectionMatrix();
     frame(0);
   }

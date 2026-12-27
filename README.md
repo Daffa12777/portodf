@@ -20,6 +20,7 @@ npm run dev
 | Photos and video files | `public/photos/`, `public/video/` |
 | CV | Replace `public/CV-Muhammad-Daffa-Fadlurrahman.pdf`, keeping the file name |
 | 3D fibre-optic cable in the hero | `src/three/cable.js` |
+| Sea around the cable (sand, reef, fish, light) | `src/three/sea.js` |
 | Water, light and reflections shared by both scenes | `src/three/kit.js` |
 | HMAC simulation | `src/hmac.js` (checks), `src/three/verify.js` (3D), `src/components/HmacDemo.jsx` |
 | Animation of one federated training round (Remotion) | `src/components/FederatedFilm.jsx` |

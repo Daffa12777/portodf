@@ -18,7 +18,7 @@ export default function Hero() {
 
   return (
     <section className={`hero ${state}`} id="top">
-      <div className="hero-scene" ref={host} role="img" aria-label="A submarine fibre-optic cable cut open layer by layer, with light pulses running through its glass fibres">
+      <div className="hero-scene" ref={host} role="img" aria-label="A submarine fibre-optic cable rising from the seabed, cut open layer by layer, with light pulses in its glass fibres. Fish and a manta ray swim behind it.">
         {/* The same scene as a film, for devices that cannot draw it live. */}
         {state === 'fallback' && <video ref={film} src={`${base}video/cable.mp4`} autoPlay muted loop playsInline />}
       </div>
