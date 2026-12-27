@@ -1,7 +1,7 @@
 // All site content lives here. Edit this file to update the portfolio.
 
 export const links = {
-  cv: '/CV-Muhammad-Daffa-Fadlurrahman.pdf',
+  cv: `${import.meta.env.BASE_URL}CV-Muhammad-Daffa-Fadlurrahman.pdf`,
   email: 'fadlurr09@gmail.com',
   github: 'https://github.com/Daffa12777',
   linkedin: 'https://www.linkedin.com/in/muhammad-daffa-fadlurrahman-893692321',

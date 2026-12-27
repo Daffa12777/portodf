@@ -8,7 +8,7 @@ export default function Hero() {
       </h1>
       <img
         className="hero-photo"
-        src="/photos/daffa.webp"
+        src={`${import.meta.env.BASE_URL}photos/daffa.webp`}
         width="625"
         height="942"
         alt="Instant photo of Daffa at night on a road through a tea plantation"

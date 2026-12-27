@@ -1,6 +1,6 @@
 # Portfolio of Muhammad Daffa Fadlurrahman
 
-Personal site built with React and Vite, live at [portodf.vercel.app](https://portodf.vercel.app).
+Personal site built with React and Vite, live at [daffa12777.github.io/portodf](https://daffa12777.github.io/portodf/). Every push to `main` deploys it through GitHub Actions.
 
 ## Run locally
 

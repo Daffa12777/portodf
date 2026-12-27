@@ -57,7 +57,7 @@ export default function Work() {
           </p>
         </div>
         <img
-          src="/work/manualmechanic.webp"
+          src={`${import.meta.env.BASE_URL}work/manualmechanic.webp`}
           width="1195"
           height="743"
           loading="lazy"
