@@ -204,36 +204,45 @@ h4 { font-size: 1.1875rem; letter-spacing: -0.01em; }
 .about-intro { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 1.5rem clamp(2rem, 6vw, 5.5rem); }
 .about-intro > div { display: grid; gap: 1.2rem; max-width: 42rem; }
 .about-intro .actions { margin-top: 0.6rem; }
-/* Then and now. The photo is cut into slats that turn over one after another. */
+/* Then and now. An instant photo lands on the childhood photo and develops. */
 @property --turn { syntax: '<number>'; inherits: true; initial-value: 0; }
 .eras { position: relative; margin-top: clamp(3.5rem, 7vw, 5.5rem); }
 .era-stage { display: grid; gap: 2rem; }
 .era-text h3 { font-size: clamp(2.2rem, 4.4vw, 3.5rem); }
 .era-text h3 + p { margin-top: 0.7rem; }
 .era-photo { width: 100%; aspect-ratio: 522 / 702; border-radius: var(--round); object-fit: cover; }
-.turner { position: relative; display: flex; perspective: 1500px; }
-.slat { position: relative; flex: 1; transform-style: preserve-3d; transform: rotateY(calc(clamp(0, var(--turn) * 1.7 - var(--i) * 0.1, 1) * -180deg)); }
-.slat i { position: absolute; inset: 0 -0.4px; backface-visibility: hidden; background-size: 800% 100%; background-position: calc(var(--i) * 100% / 7) 0; }
-.slat i + i { transform: rotateY(180deg); }
-.slat:nth-of-type(1) i { border-radius: var(--round) 0 0 var(--round); }
-.slat:nth-of-type(8) i { border-radius: 0 var(--round) var(--round) 0; }
-/* Whole photos cover the slats at rest, so no seams show */
-.turner img { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; object-fit: cover; border-radius: var(--round); opacity: calc(1 - var(--turn) * 200); }
-.turner img + img { opacity: calc(var(--turn) * 200 - 199); }
-.era-line { position: absolute; inset: auto 0 -1.25rem; height: 2px; background: var(--line); }
-.era-line::after { content: ''; display: block; height: 100%; background: var(--accent); transform: scaleX(var(--turn)); transform-origin: left; }
-/* Phones and small windows: stacked, and the photo turns by itself when it comes into view. */
-.eras:not(.pinned) .era-line { display: none; }
-.eras:not(.pinned) .turner { transition: --turn 2.6s cubic-bezier(0.45, 0, 0.25, 1) 0.25s; }
-.eras:not(.pinned) .turner[data-seen] { --turn: 1; }
-/* Less motion asked for: a plain crossfade between the two photos. */
-.calm .slat { transform: none; }
-.calm .slat i + i { transform: none; opacity: var(--turn); }
-/* Wide windows: the stage holds still and scrolling turns the slats. */
-.eras.pinned { height: 250vh; }
-.pinned .era-stage { position: sticky; top: 0; height: 100svh; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-content: center; align-items: center; gap: 0 clamp(2rem, 6vw, 5.5rem); }
+.prints {
+  /* Three overlapping steps, each eased: step aside, land, develop */
+  --a: clamp(0, var(--turn) / 0.5, 1);
+  --b: clamp(0, (var(--turn) - 0.08) / 0.5, 1);
+  --c: clamp(0, (var(--turn) - 0.5) / 0.5, 1);
+  --aside: calc(var(--a) * var(--a) * (3 - 2 * var(--a)));
+  --land: calc(1 - (1 - var(--b)) * (1 - var(--b)) * (1 - var(--b)));
+  --develop: calc(var(--c) * var(--c) * (3 - 2 * var(--c)));
+  position: relative; aspect-ratio: 1 / 1.1; perspective: 1400px;
+}
+.then-print { position: absolute; top: 0; left: 9.1%; width: 81.8%; height: 100%; object-fit: cover; border-radius: var(--round); transform-origin: 0 0; transform: translate(calc(var(--aside) * -7%), calc(var(--aside) * 5%)) rotate(calc(var(--aside) * -5deg)) scale(calc(1 - var(--aside) * 0.42)); }
+.instax {
+  position: absolute; inset: auto 0 0; aspect-ratio: 2490 / 1846; overflow: hidden; border-radius: 6px; background: #ececf0;
+  opacity: calc(var(--b) * 8);
+  transform: translate3d(calc((1 - var(--land)) * -14%), calc((1 - var(--land)) * var(--from, 105%)), calc((1 - var(--land)) * 260px)) rotateX(calc((1 - var(--land)) * 52deg)) rotateY(calc((1 - var(--land)) * 24deg)) rotateZ(calc(2deg - (1 - var(--land)) * 16deg));
+  box-shadow: 0 1px 2px rgb(8 28 36 / 0.25), 0 calc(14px + (1 - var(--land)) * 60px) calc(34px + (1 - var(--land)) * 70px) rgb(8 28 36 / 0.28);
+}
+.instax img { position: absolute; display: block; width: 100%; height: 100%; }
+/* The picture area alone, so the white border never changes */
+.exposure { position: absolute; left: 3.695%; top: 5.634%; width: 91.968%; height: 76.977%; overflow: hidden; background: #a9b4ae; }
+.exposure img { left: -4.017%; top: -7.319%; width: 108.734%; height: 129.909%; max-width: none; opacity: calc(var(--develop) * 1.6); filter: blur(calc((1 - var(--develop)) * 10px)) saturate(var(--develop)) contrast(calc(0.45 + var(--develop) * 0.55)) brightness(calc(1.7 - var(--develop) * 0.7)); }
+.glint { position: absolute; inset: -20%; background: linear-gradient(105deg, transparent 42%, rgb(255 255 255 / 0.5) 50%, transparent 58%); transform: translateX(calc(-70% + var(--land) * 140%)); }
+/* Phones and small windows: stacked, and the change plays by itself when it comes into view. */
+.eras:not(.pinned) .prints { --from: 30%; transition: --turn 3.6s linear 0.35s; }
+.eras:not(.pinned) .prints[data-seen] { --turn: 1; }
+/* Reduced motion: both prints are already in place, only the picture develops. */
+.calm .prints { --aside: 1; --land: 1; --b: 1; }
+/* Wide windows: the stage holds still and scrolling drives the change. */
+.eras.pinned { height: 280vh; }
+.pinned .era-stage { position: sticky; top: 0; height: 100svh; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-content: center; align-items: center; gap: 0 clamp(2rem, 6vw, 5.5rem); }
 .pinned .era-photo.first { display: none; }
-.pinned .turner { grid-column: 1; width: min(100%, calc(74svh * 522 / 702)); justify-self: center; }
+.pinned .prints { grid-column: 1; width: min(100%, calc(78svh / 1.1)); justify-self: center; }
 .pinned .era-text { grid-column: 2; grid-row: 1; }
 .pinned .era-text.then { opacity: calc(1 - var(--turn) * 2.3); translate: 0 calc(var(--turn) * -4rem); }
 .pinned .era-text.now { opacity: calc(var(--turn) * 2.3 - 1.2); translate: 0 calc((1 - var(--turn)) * 4rem); }

@@ -19,8 +19,8 @@ export default function Eras() {
     const step = () => {
       frame = requestAnimationFrame(step);
       const travelled = -el.getBoundingClientRect().top / (el.offsetHeight - window.innerHeight);
-      // Hold each photo for a while before and after the turn.
-      const goal = Math.min(1, Math.max(0, (travelled - 0.2) / 0.5));
+      // Hold each photo for a while before and after the change.
+      const goal = Math.min(1, Math.max(0, (travelled - 0.12) / 0.66));
       turn += (goal - turn) * 0.11;
       if (Math.abs(goal - turn) < 0.0005) turn = goal;
       el.style.setProperty('--turn', turn.toFixed(4));
@@ -59,16 +59,13 @@ export default function Eras() {
             ))}
           </ul>
         </div>
-        <div className="era-photo turner" data-reveal role="img" aria-label="The childhood photo turns into a photo of Daffa today, at night beside a tea field">
-          <img src={then} alt="" />
-          <img src={now} alt="" />
-          {[0, 1, 2, 3, 4, 5, 6, 7].map((i) => (
-            <span className="slat" key={i} style={{ '--i': i }}>
-              <i style={{ backgroundImage: `url("${then}")` }} />
-              <i style={{ backgroundImage: `url("${now}")` }} />
-            </span>
-          ))}
-          <div className="era-line" />
+        <div className="prints" data-reveal role="img" aria-label="An instant photo of Daffa today, at night beside a tea field, lands on the childhood photo and develops">
+          <img className="then-print" src={then} alt="" />
+          <div className="instax">
+            <img src={now} alt="" />
+            <span className="exposure"><img src={now} alt="" /></span>
+            <span className="glint" />
+          </div>
         </div>
         <div className="era-text now">
           <h3 data-reveal="title">Now</h3>
