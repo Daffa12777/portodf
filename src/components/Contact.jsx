@@ -40,7 +40,7 @@ export default function Contact() {
     <footer className="contact" id="contact">
       <div className="wrap contact-grid">
         <div>
-          <h2>Contact</h2>
+          <h2 data-reveal="title">Contact</h2>
           <p className="lead">Have an internship, a research idea, or a project that needs a model? Write to me.</p>
           <ul className="contact-links">
             <li><a href={`mailto:${links.email}`}>{links.email}</a></li>
@@ -49,7 +49,7 @@ export default function Contact() {
             <li><a href={links.instagram} target="_blank" rel="noopener noreferrer">Instagram</a></li>
           </ul>
         </div>
-        <form onSubmit={onSubmit}>
+        <form onSubmit={onSubmit} data-reveal="rise">
           <label>Name<input name="name" autoComplete="name" value={form.name} onChange={onChange} required /></label>
           <label>Email<input type="email" name="email" autoComplete="email" value={form.email} onChange={onChange} required /></label>
           <label>Message<textarea name="message" rows="5" value={form.message} onChange={onChange} required /></label>

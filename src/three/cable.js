@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import {
-  add, box, canvasTexture, createRenderer, cyl, dispose, ease, governor, plankton, seeded, smooth, underwater, visibleLoop, waterBackdrop, waterEnvironment,
+  add, box, canvasTexture, createRenderer, cyl, dispose, ease, governor, plankton, seeded, underwater, visibleLoop, waterBackdrop, waterEnvironment,
 } from './kit';
 
 // A submarine fibre-optic cable, cut open layer by layer. The cable runs along x.
@@ -206,7 +206,7 @@ function buildFibres(time, small) {
   return group;
 }
 
-export function createCable(canvas, { still }) {
+export function createCable(canvas, { calm = false, manual = false, onTooSlow } = {}) {
   const small = canvas.clientWidth < 720;
   const renderer = createRenderer(canvas, small ? 1.75 : 2);
   renderer.toneMappingExposure = 1.08;
@@ -238,7 +238,7 @@ export function createCable(canvas, { still }) {
   const drag = { on: false, y: 0, spin: 0 };
   const host = canvas.parentElement;
   const onMove = (e) => {
-    if (e.pointerType !== 'touch') {
+    if (e.pointerType !== 'touch' && !calm) {
       pointer.x = e.clientX / window.innerWidth - 0.5;
       pointer.y = e.clientY / window.innerHeight - 0.5;
     }
@@ -246,7 +246,7 @@ export function createCable(canvas, { still }) {
       drag.spin = (e.clientY - drag.y) * 0.4;
       roll.rotation.x += (e.clientY - drag.y) * 0.006;
       drag.y = e.clientY;
-      if (still) frame(0);
+      if (loop.held) frame(0);
     }
   };
   const onDown = (e) => {
@@ -261,15 +261,12 @@ export function createCable(canvas, { still }) {
   window.addEventListener('pointerup', onUp);
 
   let scroll = 0;
-  let intro = still ? 1 : 0;
 
   function frame(dt) {
     time.value += dt;
-    intro = Math.min(1, intro + dt / 2.4);
-    const arrive = 1 - (1 - smooth(0, 1, intro)) ** 2;
     pointer.sx = ease(pointer.sx, pointer.x, 2.2, dt);
     pointer.sy = ease(pointer.sy, pointer.y, 2.2, dt);
-    scroll = ease(scroll, still ? 0 : Math.min(1, window.scrollY / Math.max(1, canvas.clientHeight)), 6, dt);
+    scroll = ease(scroll, calm || manual ? 0 : Math.min(1, window.scrollY / Math.max(1, canvas.clientHeight)), 6, dt);
     if (!drag.on) {
       drag.spin *= Math.exp(-2.2 * dt);
       roll.rotation.x += (0.055 + drag.spin * 0.1) * dt;
@@ -278,7 +275,7 @@ export function createCable(canvas, { still }) {
     const portrait = camera.aspect < 0.9;
     const mid = !portrait && camera.aspect < 1.35;
     rig.rotation.set(0.12, portrait ? -0.42 : -0.34, portrait ? 0.62 : 0.36);
-    rig.position.set((portrait ? -4 : mid ? -2.6 : -2.1) - (1 - arrive) * 3.2, (portrait ? -7.4 : -2.9) + Math.sin(time.value * 0.32) * 0.12, 0);
+    rig.position.set((portrait ? -4 : mid ? -2.6 : -2.1), (portrait ? -7.4 : -2.9) + Math.sin(time.value * 0.32) * 0.12, 0);
     const dist = (portrait ? 35 : mid ? 26 : 23) - scroll * 5;
     camera.position.set(pointer.sx * 2.1 + scroll * 3, 0.6 - pointer.sy * 1.3 + scroll * 1.4, dist);
     camera.lookAt(portrait ? 0.2 : 0.4 + scroll * 2.5, scroll * 0.6, 0);
@@ -293,18 +290,20 @@ export function createCable(canvas, { still }) {
     camera.aspect = w / h;
     backdrop.uniforms.uAspect.value = camera.aspect;
     camera.updateProjectionMatrix();
-    if (still) frame(0);
+    frame(0);
   }
   const observer = new ResizeObserver(resize);
   observer.observe(canvas);
   resize();
   frame(0);
-  const govern = governor(renderer, resize);
-  const stop = still ? () => {} : visibleLoop(canvas, (dt) => { govern(); frame(dt); });
+  const govern = governor(renderer, resize, onTooSlow);
+  const loop = manual ? { stop() {}, setPaused() {} } : visibleLoop(canvas, (dt) => { govern(); frame(dt); });
 
   return {
+    render: frame,
+    setPaused(next) { loop.held = next; loop.setPaused(next); },
     destroy() {
-      stop();
+      loop.stop();
       observer.disconnect();
       host.removeEventListener('pointerdown', onDown);
       window.removeEventListener('pointermove', onMove);

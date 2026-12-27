@@ -22,6 +22,11 @@ npm run dev
 | 3D fibre-optic cable in the hero | `src/three/cable.js` |
 | Water, light and reflections shared by both scenes | `src/three/kit.js` |
 | HMAC simulation | `src/hmac.js` (checks), `src/three/verify.js` (3D), `src/components/HmacDemo.jsx` |
+| Animation of one federated training round (Remotion) | `src/components/FederatedFilm.jsx` |
+| Technology logos | `src/icons.jsx` |
+| Scroll entrances, pause button, calmer mode | `src/motion.js` |
 | Colours and layout | `src/index.css` |
 
-The 3D scenes pause when they are off screen, lower their resolution on slow devices, stay still for visitors who prefer reduced motion, and fall back to an image when WebGL is not available. The contact form sends email through [Web3Forms](https://web3forms.com).
+The 3D scenes pause when they are off screen and lower their resolution on slow devices. When a device has no WebGL or is still too slow, recorded films of the same scenes play instead (`public/video/cable.mp4`, `hmac-*.mp4`). Visitors who ask their system for less motion get a calmer version that still moves. Add `?3d` to the address to force the live scenes.
+
+The contact form sends email through [Web3Forms](https://web3forms.com). Logos come from [Simple Icons](https://simpleicons.org) and belong to their owners.

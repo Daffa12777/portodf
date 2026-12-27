@@ -81,12 +81,12 @@ const causticsGlsl = `
     vec2 p = mod(uv * 6.2831, 6.2831) - 250.0;
     vec2 i = p;
     float c = 1.0;
-    for (int n = 0; n < 4; n++) {
+    for (int n = 0; n < 3; n++) {
       float t = time * (1.0 - 3.5 / float(n + 1));
       i = p + vec2(cos(t - i.x) + sin(t + i.y), sin(t - i.y) + cos(t + i.x));
       c += 1.0 / length(vec2(p.x / (sin(i.x + t) / 0.005), p.y / (cos(i.y + t) / 0.005)));
     }
-    c = 1.17 - pow(c / 4.0, 1.4);
+    c = 1.17 - pow(c / 3.0, 1.4);
     return pow(abs(c), 8.0);
   }`;
 
@@ -181,42 +181,50 @@ export function dispose(scene, renderer) {
   renderer.dispose();
 }
 
-// Lowers the render resolution step by step on devices that cannot keep up.
-export function governor(renderer, resize) {
+// Lowers the render resolution step by step on devices that cannot keep up,
+// and reports back when even the lowest step is too slow to look like motion.
+export function governor(renderer, resize, onTooSlow) {
+  const forced = new URLSearchParams(window.location.search).has('3d');
   let last = 0;
   let sum = 0;
   let frames = 0;
+  let strikes = 0;
   return () => {
     const now = performance.now();
     const gap = now - last;
     last = now;
-    if (gap > 400) { sum = frames = 0; return; } // first frame, or back from a pause
+    if (gap > 1500) { sum = frames = 0; return; } // first frame, or back from a pause
     sum += gap;
     frames += 1;
-    if (frames < 45) return;
+    if (frames < 45 && sum < 3000) return;
+    const average = sum / frames;
     const ratio = renderer.getPixelRatio();
-    if (sum / frames > 25 && ratio > 0.8) {
-      renderer.setPixelRatio(Math.max(0.8, ratio * 0.8));
-      resize();
-    }
     sum = frames = 0;
+    if (average > 24 && ratio > 0.75) {
+      renderer.setPixelRatio(Math.max(0.75, ratio * (average > 60 ? 0.6 : 0.8)));
+      resize();
+    } else if (average > 75 && !forced) {
+      strikes += 1;
+      if (strikes === 2) onTooSlow?.();
+    }
   };
 }
 
-// Runs a render loop only while the canvas is on screen and the tab is visible.
+// Runs a render loop only while the canvas is on screen, the tab is visible and nobody paused it.
 export function visibleLoop(element, tick) {
   let frame = 0;
   let last = 0;
   let onScreen = false;
+  let paused = false;
   const run = (now) => {
     frame = requestAnimationFrame(run);
-    const dt = Math.min(0.05, (now - last) / 1000);
+    const dt = Math.min(0.1, Math.max(0, (now - last) / 1000));
     last = now;
     tick(dt);
   };
   const update = () => {
     cancelAnimationFrame(frame);
-    if (onScreen && !document.hidden) {
+    if (onScreen && !paused && !document.hidden) {
       last = performance.now();
       frame = requestAnimationFrame(run);
     }
@@ -224,9 +232,12 @@ export function visibleLoop(element, tick) {
   const observer = new IntersectionObserver(([entry]) => { onScreen = entry.isIntersecting; update(); });
   observer.observe(element);
   document.addEventListener('visibilitychange', update);
-  return () => {
-    cancelAnimationFrame(frame);
-    observer.disconnect();
-    document.removeEventListener('visibilitychange', update);
+  return {
+    setPaused(next) { paused = next; update(); },
+    stop() {
+      cancelAnimationFrame(frame);
+      observer.disconnect();
+      document.removeEventListener('visibilitychange', update);
+    },
   };
 }

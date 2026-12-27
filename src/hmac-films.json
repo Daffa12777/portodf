@@ -1,0 +1,118 @@
+{
+ "original": {
+  "message": "Transfer Rp100000 ke Budi",
+  "sent": "995a0c907733ca7410ac8c7ef3be5a07c27a0a2e08d9389b571625ce173b378e",
+  "computed": "995a0c907733ca7410ac8c7ef3be5a07c27a0a2e08d9389b571625ce173b378e",
+  "cues": [
+   {
+    "type": "start",
+    "at": 0
+   },
+   {
+    "type": "passed",
+    "gate": 0,
+    "at": 3.87
+   },
+   {
+    "type": "passed",
+    "gate": 1,
+    "at": 5.92
+   },
+   {
+    "type": "passed",
+    "gate": 2,
+    "at": 7.96
+   },
+   {
+    "type": "accepted",
+    "at": 9.13
+   }
+  ]
+ },
+ "changed": {
+  "message": "Transfer Rp900000 ke Budi",
+  "sent": "580d0d0c6008bf5f460b1f625d3bb507b22fdf51aa67661edbb7778948a55faf",
+  "computed": "b0fe89bc03a2d755c595c899b766dc3303c543f96ea50938641f7d1e9b08e203",
+  "cues": [
+   {
+    "type": "start",
+    "at": 0
+   },
+   {
+    "type": "rejected",
+    "gate": 0,
+    "at": 6.25
+   }
+  ]
+ },
+ "replay": {
+  "message": "Transfer Rp100000 ke Budi",
+  "sent": "4c9bb8f86b127bee8c98bd06025873fcf0ccb7980b348ceed5a1c8e145a2930b",
+  "computed": "4c9bb8f86b127bee8c98bd06025873fcf0ccb7980b348ceed5a1c8e145a2930b",
+  "cues": [
+   {
+    "type": "start",
+    "at": 0
+   },
+   {
+    "type": "passed",
+    "gate": 0,
+    "at": 3.87
+   },
+   {
+    "type": "passed",
+    "gate": 1,
+    "at": 5.92
+   },
+   {
+    "type": "passed",
+    "gate": 2,
+    "at": 7.96
+   },
+   {
+    "type": "accepted",
+    "at": 9.13
+   },
+   {
+    "type": "start",
+    "at": 10.62
+   },
+   {
+    "type": "passed",
+    "gate": 0,
+    "at": 14.5
+   },
+   {
+    "type": "passed",
+    "gate": 1,
+    "at": 16.54
+   },
+   {
+    "type": "rejected",
+    "gate": 2,
+    "at": 18.58
+   }
+  ]
+ },
+ "late": {
+  "message": "Transfer Rp100000 ke Budi",
+  "sent": "b98030cba8b0fca3f6b306722a0c4ca3d51563de4674154e6f87044162f4914b",
+  "computed": "b98030cba8b0fca3f6b306722a0c4ca3d51563de4674154e6f87044162f4914b",
+  "cues": [
+   {
+    "type": "start",
+    "at": 0
+   },
+   {
+    "type": "passed",
+    "gate": 0,
+    "at": 6.67
+   },
+   {
+    "type": "rejected",
+    "gate": 1,
+    "at": 8.71
+   }
+  ]
+ }
+}

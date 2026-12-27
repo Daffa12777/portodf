@@ -11,8 +11,11 @@
   },
   "dependencies": {
     "@fontsource-variable/instrument-sans": "^6.0.0",
+    "@remotion/player": "^4.0.551",
     "react": "^19.2.5",
     "react-dom": "^19.2.5",
+    "remotion": "^4.0.551",
+    "simple-icons": "^16.42.0",
     "three": "^0.188.0"
   },
   "devDependencies": {

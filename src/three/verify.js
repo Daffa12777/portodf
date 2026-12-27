@@ -38,7 +38,7 @@ function repeat(parent, geometry, material, places) {
   return mesh;
 }
 
-export function createVerify(canvas, { still, onStep }) {
+export function createVerify(canvas, { calm = false, manual = false, onStep, onTooSlow }) {
   const small = canvas.clientWidth < 720;
   const renderer = createRenderer(canvas, small ? 1.75 : 2);
   renderer.toneMappingExposure = 1.12;
@@ -344,7 +344,7 @@ export function createVerify(canvas, { still, onStep }) {
   let hold = 0;
   const pointer = { x: 0, y: 0, sx: 0, sy: 0 };
   const onPointer = (e) => {
-    if (e.pointerType === 'touch') return;
+    if (e.pointerType === 'touch' || calm) return;
     pointer.x = e.clientX / window.innerWidth - 0.5;
     pointer.y = e.clientY / window.innerHeight - 0.5;
   };
@@ -367,8 +367,12 @@ export function createVerify(canvas, { still, onStep }) {
   const go = (phase) => { run.phase = phase; run.t = 0; };
 
   function advance(dt) {
-    if (!run || run.phase === 'done') return;
+    if (!run) return;
     run.t += dt;
+    if (run.phase === 'done') {
+      if (run.then && run.t > 1.5) begin(run.then);
+      return;
+    }
     const travel = (target) => {
       const gap = target - run.x;
       run.speed = ease(run.speed, Math.min(4.6, gap * 2.6 + 0.12), 5, dt);
@@ -399,8 +403,6 @@ export function createVerify(canvas, { still, onStep }) {
           show(receiver, run.received, 'Accepted', '#3fe0b8');
           onStep({ type: 'accepted' });
           go('done');
-          const queued = run.then;
-          if (queued && !still) setTimeout(() => { if (run) begin(queued); }, 1500);
         } else {
           gates[run.next].state = 'scan';
           if (run.next === 0) {
@@ -511,10 +513,10 @@ export function createVerify(canvas, { still, onStep }) {
     pointer.sy = ease(pointer.sy, pointer.y, 2.4, dt);
     const wide = camera.aspect > 1.55;
     const riding = Boolean(run) && (['toTap', 'tamper', 'wait', 'move', 'scan'].includes(run.phase) || (run.phase === 'reject' && run.t < 1.1));
-    close = still ? 0 : ease(close, riding ? 1 : 0, riding ? 1.5 : 1.8, dt);
+    close = calm ? 0 : ease(close, riding ? 1 : 0, riding ? 1.5 : 1.8, dt);
     const near = close * close * (3 - 2 * close);
-    const focus = wide ? x * (riding ? 1 : 0.08) : THREE.MathUtils.clamp(x, -6.6, 6.6);
-    follow = still ? focus : ease(follow, focus, riding ? 3.4 : 1.8, dt);
+    const focus = wide ? x * (riding && !calm ? 1 : 0.08) : THREE.MathUtils.clamp(x, -6.6, 6.6);
+    follow = ease(follow, focus, riding ? 3.4 : 1.8, dt);
     const far = wide ? Math.max(17, 49 / camera.aspect) : 17;
     const dist = far + ((wide ? 8.4 : 10.5) - far) * near;
     camera.position.set(follow - 1.7 - near * 1.5 + pointer.sx * 3, 1.1 + dist * 0.24 - pointer.sy * 1.5, dist * 0.98);
@@ -530,28 +532,22 @@ export function createVerify(canvas, { still, onStep }) {
     camera.aspect = w / h;
     backdrop.uniforms.uAspect.value = camera.aspect;
     camera.updateProjectionMatrix();
-    if (still) frame(0);
+    frame(0);
   }
   const observer = new ResizeObserver(resize);
   observer.observe(canvas);
   resize();
   frame(0);
-  const govern = governor(renderer, resize);
-  const stop = still ? () => {} : visibleLoop(canvas, (dt) => { govern(); frame(dt); });
-
-  // With reduced motion, jump straight to the outcome.
-  function settle(job) {
-    begin(job);
-    for (let i = 0; i < 900 && run.phase !== 'done'; i++) advance(0.05);
-    if (job.then) { settle(job.then); return; }
-    frame(4);
-  }
+  const govern = governor(renderer, resize, onTooSlow);
+  const loop = manual ? { stop() {}, setPaused() {} } : visibleLoop(canvas, (dt) => { govern(); frame(dt); });
 
   return {
-    play: (job) => (still ? settle(job) : begin(job)),
+    render: frame,
+    play: begin,
+    setPaused: loop.setPaused,
     destroy() {
       run = null;
-      stop();
+      loop.stop();
       observer.disconnect();
       window.removeEventListener('pointermove', onPointer);
       dispose(scene, renderer);

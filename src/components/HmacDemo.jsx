@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { createKey, createPacket, verify } from '../hmac';
 import { useScene } from '../hooks/useScene';
+import { usePaused } from '../motion';
+import films from '../hmac-films.json';
 
 const load = () => import('../three/verify').then((m) => m.createVerify);
 
@@ -21,13 +23,17 @@ const reasons = [
   'Rejected. The first copy was accepted. This one repeats a nonce that was already used.',
 ];
 
-export default function HmacDemo({ theme }) {
+export default function HmacDemo() {
   const [active, setActive] = useState('original');
   const [packet, setPacket] = useState(null);
   const [marks, setMarks] = useState([null, null, null]);
   const [result, setResult] = useState(null);
+  const [take, setTake] = useState(0);
   const key = useRef(null);
   const turn = useRef(0);
+  const film = useRef(null);
+  const cue = useRef(0);
+  const paused = usePaused();
 
   const onStep = (step) => {
     if (step.type === 'start') { setMarks([null, null, null]); setResult(null); }
@@ -39,28 +45,28 @@ export default function HmacDemo({ theme }) {
     if (step.type === 'accepted') setResult({ ok: true, text: 'Accepted. The message is exactly what the sender wrote.' });
   };
 
-  const { host, scene, state } = useScene(load, theme, { onStep });
+  const { host, scene, state } = useScene(load, onStep);
 
   const send = async (id) => {
     const mine = ++turn.current;
     setActive(id);
+    if (!scene.current) {
+      // Devices that cannot draw the scene live get a recorded run of the same checks.
+      cue.current = 0;
+      setPacket(films[id]);
+      onStep({ type: 'start' });
+      setTake((n) => n + 1);
+      return;
+    }
     key.current ??= await createKey();
     const used = new Set();
     const sent = await createPacket(key.current, ORIGINAL, id === 'late' ? 31 : 0);
     const received = id === 'changed' ? { ...sent, message: TAMPERED } : sent;
     const first = await verify(key.current, received, used);
     const second = id === 'replay' ? await verify(key.current, received, used) : null;
-    if (mine !== turn.current) return;
+    if (mine !== turn.current || !scene.current) return;
 
     setPacket({ message: received.message, sent: sent.tag, computed: first.expected });
-    if (!scene.current) {
-      // No 3D available: show the outcome directly.
-      const { failedAt } = second ?? first;
-      onStep({ type: 'start' });
-      [0, 1, 2].slice(0, failedAt < 0 ? 3 : failedAt).forEach((gate) => onStep({ type: 'passed', gate }));
-      onStep(failedAt < 0 ? { type: 'accepted' } : { type: 'rejected', gate: failedAt });
-      return;
-    }
     const job = { message: sent.message, received: received.message, sent: sent.tag, computed: first.expected };
     scene.current.play({
       ...job,
@@ -71,15 +77,36 @@ export default function HmacDemo({ theme }) {
     });
   };
 
-  const sendLatest = useRef(send);
-  useEffect(() => { sendLatest.current = send; });
-  useEffect(() => { if (state !== 'loading') sendLatest.current('original'); }, [state]);
+  const resend = useRef(null);
+  useEffect(() => { resend.current = () => send(active); });
+  useEffect(() => { if (state !== 'loading') resend.current(); }, [state]);
+
+  // Keep the recorded run in step with the pause button and with scrolling.
+  useEffect(() => {
+    const video = film.current;
+    if (!video) return undefined;
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting && !paused) video.play().catch(() => {});
+      else video.pause();
+    });
+    observer.observe(video);
+    return () => observer.disconnect();
+  }, [state, take, paused]);
+
+  const onFilmTime = (e) => {
+    const { cues } = films[active];
+    while (cue.current < cues.length && cues[cue.current].at <= e.target.currentTime) onStep(cues[cue.current++]);
+  };
 
   return (
     <div className="demo">
-      <div className={`demo-scene ${state}`} ref={host} role="img" aria-label="A message packet travels through a glass conduit, past three scanners, from a sender to a receiver" />
+      <div className={`demo-scene ${state}`} ref={host} role="img" aria-label="A message packet travels through a glass conduit, past three scanners, from a sender to a receiver">
+        {state === 'fallback' && (
+          <video key={`${active}-${take}`} ref={film} src={`${import.meta.env.BASE_URL}video/hmac-${active}.mp4`} muted playsInline onTimeUpdate={onFilmTime} onEnded={onFilmTime} />
+        )}
+      </div>
       <div className="demo-panel wrap">
-        <div className="choices" role="group" aria-label="What happens to the message on the way">
+        <div className="choices" role="group" aria-label="What happens to the message on the way" data-reveal="rise">
           {scenarios.map((s) => (
             <button key={s.id} type="button" aria-pressed={active === s.id} onClick={() => send(s.id)}>{s.label}</button>
           ))}

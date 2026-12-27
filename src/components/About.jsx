@@ -1,30 +1,24 @@
-import { roles, links } from '../data';
+import { roles, links, tools } from '../data';
+import { Logo } from '../icons';
+import Accordion from './Accordion';
 
 export default function About() {
   return (
     <section className="about wrap" id="about">
       <div className="about-intro">
-        <img
-          src={`${import.meta.env.BASE_URL}photos/daffa.webp`}
-          width="522"
-          height="702"
-          loading="lazy"
-          alt="Daffa at night on a road between tea fields"
-        />
-        <div>
+        <div data-reveal="image">
+          <img src={`${import.meta.env.BASE_URL}photos/daffa.webp`} width="522" height="702" loading="lazy" alt="Daffa at night on a road between tea fields" />
+        </div>
+        <div data-reveal="rise">
           <h2>About me</h2>
           <p className="lead">
-            I&apos;m Muhammad Daffa Fadlurrahman, from Kuningan, a town at the foot of Mount
-            Ciremai. I study Telecommunication Engineering at Telkom University in Bandung.
+            I&apos;m from Kuningan, at the foot of Mount Ciremai, and I study Telecommunication
+            Engineering at Telkom University in Bandung.
           </p>
           <p>
             I like the part after a model works in the notebook: getting it onto a Raspberry Pi,
-            behind an API, or into a web app someone else can use. Most days that means Python,
-            PyTorch, scikit-learn, OpenCV, YOLO, FastAPI and Linux.
-          </p>
-          <p>
-            I&apos;m looking for a Kerja Praktik placement (university internship) in AI
-            engineering or data science.
+            behind an API, or into a web app. I&apos;m looking for a Kerja Praktik placement
+            (university internship) in AI engineering or data science.
           </p>
           <p className="actions">
             <a className="button" href={links.cv} target="_blank" rel="noopener noreferrer">View my CV</a>
@@ -34,18 +28,25 @@ export default function About() {
         </div>
       </div>
 
-      <div className="roles">
-        {roles.map((group) => (
-          <div key={group.org}>
-            <h3>{group.org}</h3>
-            <ul>
+      <h3 data-reveal="title">Tools I work with</h3>
+      <ul className="tools" data-reveal="cells">
+        {tools.map((name, i) => (
+          <li key={name} style={{ '--i': i }}><Logo name={name} size={38} color />{name}</li>
+        ))}
+      </ul>
+
+      <h3 data-reveal="title">Experience and education</h3>
+      <ul className="folds">
+        {roles.map((group, i) => (
+          <Accordion key={group.org} heading={group.org} startOpen={i === 0}>
+            <ul className="entries">
               {group.items.map(([name, period]) => (
                 <li key={name}><span>{name}</span><span className="stack">{period}</span></li>
               ))}
             </ul>
-          </div>
+          </Accordion>
         ))}
-      </div>
+      </ul>
     </section>
   );
 }

@@ -16,68 +16,61 @@ export const projects = [
     title: 'AgroSense',
     about: 'CPS Laboratory, 2026',
     description: 'Reads soil data and recommends one of seven fertilizer types plus how much to irrigate. Trained on synthetic data for now, to prove the pipeline.',
-    stack: 'Python, scikit-learn, TabNet, Streamlit',
+    stack: ['Python', 'scikit-learn', 'TabNet', 'Streamlit'],
     href: gh('agrosense'),
   },
   {
     title: 'Boostify',
     about: 'CPS Laboratory, 2026',
     description: 'Face recognition attendance for the lab. I reworked the recognition pipeline so the model runs offline on a Raspberry Pi.',
-    stack: 'Python, dlib, OpenCV, Raspberry Pi',
+    stack: ['Python', 'dlib', 'OpenCV', 'Raspberry Pi'],
   },
   {
     title: 'Road damage detection',
     about: 'Solo project, 2026',
     description: 'Finds damaged road surface in photos, from data exploration and YOLOv11 training to a working web app.',
-    stack: 'Python, YOLOv11, Google Colab',
+    stack: ['Python', 'YOLO', 'Google Colab'],
   },
   {
     title: 'Credit risk prediction',
     about: 'ID/X Partners x Rakamin Academy, 2026',
     description: 'Flags risky loan applicants using 230,795 LendingClub loans. The final XGBoost model reaches a test ROC-AUC of 0.719 after removing 13 leaking columns.',
-    stack: 'Python, scikit-learn, XGBoost',
+    stack: ['Python', 'scikit-learn', 'XGBoost'],
     href: gh('id-x-partners'),
   },
   {
     title: 'Face detection login',
     about: 'CPS Lab recruitment project, 2026',
     description: 'A webcam login that recognizes your face, then drives a relay, LED and buzzer. 87.67% cross-validation accuracy.',
-    stack: 'Python, dlib, SVM, FastAPI, ESP32',
+    stack: ['Python', 'dlib', 'SVM', 'FastAPI', 'ESP32'],
   },
   {
     title: 'Violence detection in video',
     about: 'Team project',
     description: 'Labels clips as violent or non-violent from 10 frames each, with 92% accuracy on 2,000 videos.',
-    stack: 'PyTorch, ResNet18, LSTM, OpenCV',
+    stack: ['PyTorch', 'ResNet18', 'LSTM', 'OpenCV'],
   },
   {
     title: 'BMKG weather prediction',
     about: 'Solo project',
     description: 'Sorts BMKG forecasts into sunny, cloudy or rainy. F1 score of 0.82 with leave-one-out validation.',
-    stack: 'Python, scikit-learn, BMKG API',
+    stack: ['Python', 'scikit-learn', 'BMKG API'],
   },
   {
     title: 'Rapor Pendidikan 2025 database',
     about: 'Team project',
     description: 'Turns one ministry spreadsheet with 40 sheets into more than 160 relational MySQL tables.',
-    stack: 'Python, Pandas, MySQL, Ubuntu Server',
+    stack: ['Python', 'Pandas', 'MySQL', 'Ubuntu'],
   },
 ];
 
-// Photos are shown in pairs. Each pair shares one height, whatever the aspect ratios.
 export const photos = [
-  [
-    { file: 'ml-workshop.webp', width: 1280, height: 720, title: 'Machine learning workshop', text: 'I mentored ML at a CPS Laboratory workshop open to all Telkom University students.', alt: 'Workshop participants and mentors in a classroom, posing with hand signs' },
-    { file: 'cyber-academy-mentor.webp', width: 1280, height: 960, title: 'Cyber Academy', text: 'As an AI mentor I wrote the curriculum, slides and MNIST notebooks.', alt: 'Cyber Academy AI class with mentors and participants after the week 2 session' },
-  ],
-  [
-    { file: 'open-lab-participants.webp', width: 1280, height: 960, title: 'Open Lab 2026', text: 'I was the event secretary, handling administration, documentation and letters.', alt: 'Open Lab participants and lab assistants in a Telkom University meeting hall' },
-    { file: 'open-lab-team.webp', width: 960, height: 1280, title: 'The Open Lab team', text: 'With the prototypes we showed that day.', alt: 'Lab assistants around a table of project prototypes at Open Lab' },
-  ],
-  [
-    { file: 'cps-assistants.webp', width: 1560, height: 1040, title: 'CPS Laboratory assistants', text: 'I joined as a research assistant in June 2026.', alt: 'Group portrait of the CPS Laboratory assistants in khaki, white and maroon jackets' },
-    { file: 'imtekku-makrab.webp', width: 1280, height: 718, title: 'IMTEKKU 2025/2026', text: 'Makrab, our bonding trip, with the board I served on as secretary.', alt: 'IMTEKKU board members in navy jackets on the steps of a villa among pine trees' },
-  ],
+  { file: 'ml-workshop.webp', width: 1280, height: 720, title: 'Machine learning workshop', text: 'I mentored ML at a CPS Laboratory workshop open to all Telkom University students.', alt: 'Workshop participants and mentors in a classroom, posing with hand signs' },
+  { file: 'cyber-academy-mentor.webp', width: 1280, height: 960, title: 'Cyber Academy', text: 'As an AI mentor I wrote the curriculum, slides and MNIST notebooks.', alt: 'Cyber Academy AI class with mentors and participants after the week 2 session' },
+  { file: 'open-lab-participants.webp', width: 1280, height: 960, title: 'Open Lab 2026', text: 'I was the event secretary, handling administration, documentation and letters.', alt: 'Open Lab participants and lab assistants in a Telkom University meeting hall' },
+  { file: 'open-lab-team.webp', width: 960, height: 1280, title: 'The Open Lab team', text: 'With the prototypes we showed that day.', alt: 'Lab assistants around a table of project prototypes at Open Lab' },
+  { file: 'cps-assistants.webp', width: 1560, height: 1040, title: 'CPS Laboratory assistants', text: 'I joined as a research assistant in June 2026.', alt: 'Group portrait of the CPS Laboratory assistants in khaki, white and maroon jackets' },
+  { file: 'imtekku-makrab.webp', width: 1280, height: 718, title: 'IMTEKKU 2025/2026', text: 'Makrab, our bonding trip, with the board I served on as secretary.', alt: 'IMTEKKU board members in navy jackets on the steps of a villa among pine trees' },
 ];
 
 export const roles = [
@@ -120,4 +113,9 @@ export const roles = [
       ['Network Penetration Testing, Cyber Academy Indonesia', 'Jul 2025'],
     ],
   },
+];
+
+export const tools = [
+  'Python', 'C', 'PyTorch', 'scikit-learn', 'OpenCV', 'YOLO', 'Pandas', 'NumPy',
+  'FastAPI', 'Streamlit', 'Google Colab', 'Git', 'GitHub', 'Ubuntu', 'Raspberry Pi', 'ESP32',
 ];
