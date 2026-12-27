@@ -2,8 +2,8 @@ import { useTheme } from './hooks/useTheme';
 import Header from './components/Header';
 import Hero from './components/Hero';
 import Work from './components/Work';
-import Lab from './components/Lab';
-import Background from './components/Background';
+import People from './components/People';
+import About from './components/About';
 import Contact from './components/Contact';
 
 export default function App() {
@@ -14,10 +14,10 @@ export default function App() {
       <a className="skip" href="#work">Skip to work</a>
       <Header theme={theme} toggleTheme={toggleTheme} />
       <main>
-        <Hero />
-        <Work />
-        <Lab />
-        <Background />
+        <Hero theme={theme} />
+        <Work theme={theme} />
+        <People />
+        <About />
       </main>
       <Contact />
     </>

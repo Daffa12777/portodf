@@ -14,117 +14,110 @@ const gh = (repo) => `${links.github}/${repo}`;
 export const projects = [
   {
     title: 'AgroSense',
-    period: 'Aug – Sep 2026',
-    context: 'CPS Laboratory',
-    description:
-      'One soil reading, two recommendations: which of seven fertilizer types to use, and how much to irrigate in mm per day. Trained on synthetic data to validate the pipeline before field data is available.',
+    about: 'CPS Laboratory, 2026',
+    description: 'Reads soil data and recommends one of seven fertilizer types plus how much to irrigate. Trained on synthetic data for now, to prove the pipeline.',
     stack: 'Python, scikit-learn, TabNet, Streamlit',
     href: gh('agrosense'),
   },
   {
     title: 'Boostify',
-    period: 'Jun – Jul 2026',
-    context: 'CPS Laboratory',
-    description:
-      'Face recognition attendance for the lab. I reworked the recognition pipeline of an existing system so the model runs offline on a Raspberry Pi, with attendance recorded through a web interface.',
+    about: 'CPS Laboratory, 2026',
+    description: 'Face recognition attendance for the lab. I reworked the recognition pipeline so the model runs offline on a Raspberry Pi.',
     stack: 'Python, dlib, OpenCV, Raspberry Pi',
   },
   {
     title: 'Road damage detection',
-    period: 'Aug – Sep 2026',
-    context: 'Solo project',
-    description:
-      'Detects road surface damage in images. I took it from data exploration through YOLOv11 training to a working web app.',
+    about: 'Solo project, 2026',
+    description: 'Finds damaged road surface in photos, from data exploration and YOLOv11 training to a working web app.',
     stack: 'Python, YOLOv11, Google Colab',
   },
   {
     title: 'Credit risk prediction',
-    period: 'Sep – Oct 2026',
-    context: 'ID/X Partners x Rakamin Academy',
-    description:
-      'Flags risky loan applicants using 230,795 LendingClub loans with a known outcome. Thirteen columns that leaked the answer were removed first; the final XGBoost model reaches a test ROC-AUC of 0.719.',
+    about: 'ID/X Partners x Rakamin Academy, 2026',
+    description: 'Flags risky loan applicants using 230,795 LendingClub loans. The final XGBoost model reaches a test ROC-AUC of 0.719 after removing 13 leaking columns.',
     stack: 'Python, scikit-learn, XGBoost',
     href: gh('id-x-partners'),
   },
   {
     title: 'Face detection login',
-    period: '2026',
-    context: 'CPS Lab recruitment project',
-    description:
-      'A webcam login that recognizes your face, then drives a relay, LED and buzzer. An SVM on dlib embeddings reached 87.67% cross-validation accuracy.',
-    stack: 'Python, SVM, FastAPI, Next.js, NestJS, ESP32',
+    about: 'CPS Lab recruitment project, 2026',
+    description: 'A webcam login that recognizes your face, then drives a relay, LED and buzzer. 87.67% cross-validation accuracy.',
+    stack: 'Python, dlib, SVM, FastAPI, ESP32',
   },
   {
     title: 'Violence detection in video',
-    context: 'Team project',
-    description:
-      'Classifies clips as violent or non-violent from 10 frames each, reaching 92% accuracy on 2,000 videos.',
+    about: 'Team project',
+    description: 'Labels clips as violent or non-violent from 10 frames each, with 92% accuracy on 2,000 videos.',
     stack: 'PyTorch, ResNet18, LSTM, OpenCV',
   },
   {
     title: 'BMKG weather prediction',
-    context: 'Solo project',
-    description:
-      'Sorts BMKG forecasts into sunny, cloudy or rainy with a random forest and rule-based post-processing. F1 score of 0.82 with leave-one-out validation.',
+    about: 'Solo project',
+    description: 'Sorts BMKG forecasts into sunny, cloudy or rainy. F1 score of 0.82 with leave-one-out validation.',
     stack: 'Python, scikit-learn, BMKG API',
   },
   {
     title: 'Rapor Pendidikan 2025 database',
-    context: 'Team project',
-    description:
-      'Turns one ministry spreadsheet with 40 sheets and more than 800 columns into over 160 relational MySQL tables.',
+    about: 'Team project',
+    description: 'Turns one ministry spreadsheet with 40 sheets into more than 160 relational MySQL tables.',
     stack: 'Python, Pandas, MySQL, Ubuntu Server',
   },
 ];
 
-export const labRoles = [
-  {
-    role: 'Machine Learning Research Assistant',
-    period: 'Jun 2026 – present',
-    detail: 'Research and development on precision agriculture and computer vision projects, including AgroSense and Boostify.',
-  },
-  {
-    role: 'Vice Chair, Lab Assistant Open Recruitment 2026/2027',
-    period: 'Nov 2026 – present',
-    detail: 'Coordinating the recruitment of new lab assistants with the chair, from committee assignments to the selection itself.',
-  },
-  {
-    role: 'Human Resources Assistant',
-    period: 'Jul 2026 – present',
-    detail: 'Supporting member administration and people management in the lab.',
-  },
-  {
-    role: 'Vice Chair, Cyber Academy',
-    period: '2026',
-    detail: 'Coordinated preparation and delivery of the program across divisions.',
-  },
+// Photos are shown in pairs. Each pair shares one height, whatever the aspect ratios.
+export const photos = [
+  [
+    { file: 'ml-workshop.webp', width: 1280, height: 720, title: 'Machine learning workshop', text: 'I mentored ML at a CPS Laboratory workshop open to all Telkom University students.', alt: 'Workshop participants and mentors in a classroom, posing with hand signs' },
+    { file: 'cyber-academy-mentor.webp', width: 1280, height: 960, title: 'Cyber Academy', text: 'As an AI mentor I wrote the curriculum, slides and MNIST notebooks.', alt: 'Cyber Academy AI class with mentors and participants after the week 2 session' },
+  ],
+  [
+    { file: 'open-lab-participants.webp', width: 1280, height: 960, title: 'Open Lab 2026', text: 'I was the event secretary, handling administration, documentation and letters.', alt: 'Open Lab participants and lab assistants in a Telkom University meeting hall' },
+    { file: 'open-lab-team.webp', width: 960, height: 1280, title: 'The Open Lab team', text: 'With the prototypes we showed that day.', alt: 'Lab assistants around a table of project prototypes at Open Lab' },
+  ],
+  [
+    { file: 'cps-assistants.webp', width: 1560, height: 1040, title: 'CPS Laboratory assistants', text: 'I joined as a research assistant in June 2026.', alt: 'Group portrait of the CPS Laboratory assistants in khaki, white and maroon jackets' },
+    { file: 'imtekku-makrab.webp', width: 1280, height: 718, title: 'IMTEKKU 2025/2026', text: 'Makrab, our bonding trip, with the board I served on as secretary.', alt: 'IMTEKKU board members in navy jackets on the steps of a villa among pine trees' },
+  ],
 ];
 
-export const organizations = [
-  { role: 'Steering Committee, Fundraising', org: 'HMTT, Telecommunication Engineering Student Association', period: 'Sep – Nov 2026' },
-  { role: 'Secretary', org: 'IMTEKKU, Telkom University students from Kuningan', period: 'Aug 2025 – Jun 2026' },
-  { role: 'Secretary 1, Roadshow 2025', org: 'IMTEKKU', period: '2025' },
-  { role: 'Vice Coordinator of Fundraising, Gathrak 2025', org: 'HMTT', period: '2025' },
-  { role: 'Logistics, Dadakan Cup 2025', org: 'Event committee', period: '2025' },
-  { role: 'Logistics, Roadshow 2024', org: 'Event committee', period: '2024' },
-];
-
-export const education = [
-  { school: 'Telkom University', detail: 'Bachelor of Telecommunication Engineering, Bandung', period: '2024 – present' },
-  { school: 'SMA Negeri 2 Kuningan', detail: 'Senior high school, Kuningan', period: '2021 – 2024' },
-];
-
-export const certificates = [
-  { name: 'Data Scientist Project-Based Internship', issuer: 'ID/X Partners x Rakamin Academy', period: 'Oct 2026' },
-  { name: 'CCNA: Introduction to Networks', issuer: 'Cisco Networking Academy', period: 'Jul 2026' },
-  { name: 'Machine Learning with Python', issuer: 'freeCodeCamp', period: 'Jul 2026' },
-  { name: 'Intro to Machine Learning', issuer: 'Kaggle', period: 'Mar 2026' },
-  { name: 'Network Penetration Testing', issuer: 'Cyber Academy Indonesia', period: 'Jul 2025' },
-];
-
-export const skills = [
-  { group: 'Machine learning', items: 'PyTorch, scikit-learn, CNNs (ResNet50, MobileNetV2), Random Forest, SVM, transfer learning, SMOTE, feature engineering, Pandas, NumPy' },
-  { group: 'Computer vision', items: 'OpenCV, dlib, YOLOv11, face recognition, image classification, object detection, edge AI' },
-  { group: 'Deployment', items: 'FastAPI, Streamlit, Linux (Ubuntu), Raspberry Pi, ESP32, Git and GitHub, Google Colab' },
-  { group: 'Languages', items: 'Python, C' },
+export const roles = [
+  {
+    org: 'CPS Laboratory',
+    items: [
+      ['Vice chair, lab assistant recruitment 2026/2027', 'Nov 2026 – now'],
+      ['Human resources assistant', 'Jul 2026 – now'],
+      ['Machine learning research assistant', 'Jun 2026 – now'],
+      ['Secretary, Open Lab', 'Sep – Oct 2026'],
+      ['Vice chair and AI mentor, Cyber Academy', '2026'],
+      ['Mentor, machine learning workshop', ''],
+    ],
+  },
+  {
+    org: 'Student organizations',
+    items: [
+      ['Steering committee for fundraising, HMTT', 'Sep – Nov 2026'],
+      ['Secretary, IMTEKKU', 'Aug 2025 – Jun 2026'],
+      ['Secretary 1, Roadshow 2025', '2025'],
+      ['Vice coordinator of fundraising, Gathrak', '2025'],
+      ['Logistics, Dadakan Cup', '2025'],
+      ['Logistics, Roadshow', '2024'],
+    ],
+  },
+  {
+    org: 'Education',
+    items: [
+      ['Telkom University, Telecommunication Engineering', '2024 – now'],
+      ['SMA Negeri 2 Kuningan', '2021 – 2024'],
+    ],
+  },
+  {
+    org: 'Certificates',
+    items: [
+      ['Data Scientist internship, ID/X Partners x Rakamin', 'Oct 2026'],
+      ['CCNA: Introduction to Networks, Cisco', 'Jul 2026'],
+      ['Machine Learning with Python, freeCodeCamp', 'Jul 2026'],
+      ['Intro to Machine Learning, Kaggle', 'Mar 2026'],
+      ['Network Penetration Testing, Cyber Academy Indonesia', 'Jul 2025'],
+    ],
+  },
 ];

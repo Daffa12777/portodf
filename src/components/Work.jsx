@@ -1,91 +1,111 @@
 import { projects, links } from '../data';
+import HmacDemo from './HmacDemo';
+
+const base = import.meta.env.BASE_URL;
+const slug = (title) => title.toLowerCase().replaceAll(' ', '-');
 
 const results = [
-  { label: 'Centralized, all images in one place', value: 0.97 },
-  { label: 'Federated, images stay with each client', value: 0.922, highlight: true },
+  { label: 'All footage in one place', value: 0.97 },
+  { label: 'Footage stays on site', value: 0.922, highlight: true },
 ];
 
-export default function Work() {
+export default function Work({ theme }) {
   return (
-    <section className="section wrap" id="work">
-      <h2>Work</h2>
+    <section className="work" id="work">
+      <div className="wrap">
+        <h2>Work</h2>
 
-      <article className="feature">
-        <div className="feature-text">
-          <h3>Vehicle detection that keeps CCTV footage private</h3>
-          <p>
-            Traffic cameras are useful training data, but sending raw footage to a central
-            server is a privacy problem. I trained YOLO26n with federated learning, so two
-            clients share model weights and never share images.
-          </p>
-          <p>
-            After 10 rounds it lands 4.8 points behind a model trained on everything at once.
-            On a simulated 5G link, sending the 9.75 MB weights takes only about 1.5% of each
-            round, so local computation is the real bottleneck.
-          </p>
-          <p className="stack">Flower, FedAvg, YOLO26n. IEEE-format paper in progress, 2026.</p>
-        </div>
-        <figure className="chart">
-          <figcaption>Detection accuracy (mAP@0.5) on six vehicle classes</figcaption>
-          {results.map((r) => (
-            <div className={r.highlight ? 'bar highlight' : 'bar'} key={r.label}>
-              <span className="bar-label">{r.label}</span>
-              <span className="bar-track"><span style={{ width: `${r.value * 100}%` }} /></span>
-              <span className="bar-value">{r.value.toFixed(3)}</span>
-            </div>
-          ))}
-          <p className="note">Dataset: 6,591 CCTV images with 17,043 labelled vehicles. Bars start at 0; full width is 1.</p>
-        </figure>
-      </article>
+        <article className="feature" id="federated">
+          <div className="feature-text">
+            <h3>Vehicle detection that keeps CCTV footage private</h3>
+            <p>
+              Two sites train one YOLO26n detector together with federated learning. They share
+              model weights and never share images. After 10 rounds it lands 4.8 points behind
+              a model that saw everything at once.
+            </p>
+            <p className="stack">Flower, FedAvg, YOLO26n. IEEE-format paper in progress.</p>
+          </div>
+          <figure className="chart">
+            <figcaption>Detection accuracy, mAP@0.5</figcaption>
+            {results.map((r) => (
+              <div className={r.highlight ? 'bar highlight' : 'bar'} key={r.label}>
+                <span>{r.label}</span>
+                <strong>{r.value.toFixed(3)}</strong>
+                <span className="bar-track"><span style={{ width: `${r.value * 100}%` }} /></span>
+              </div>
+            ))}
+            <p className="stack">Six vehicle classes, 6,591 images, 17,043 labelled vehicles. Full width is 1.</p>
+          </figure>
+        </article>
 
-      <article className="feature flip">
-        <div className="feature-text">
-          <h3>ManualMechanic, an AI agent for maintenance teams</h3>
-          <p>
-            Monitors hydraulic power units, suggests what might be failing, looks it up in the
-            maintenance manual, and turns it into a work order once a supervisor approves.
-          </p>
-          <p>
-            Built by a team of two for GTNIC 2026 in the AI Agent category, where we placed 11th.
-            I led the team and handled the machine learning. The prototype runs on
-            simulated and stored dataset readings, not live factory sensors.
-          </p>
-          <p className="stack">scikit-learn, FastAPI, Gemini, NestJS, React Three Fiber, 2026.</p>
-          <p className="actions">
-            <a href="https://manualmechanic-gtnic.vercel.app" target="_blank" rel="noopener noreferrer">Open the demo</a>
-            <a href="https://github.com/Daffa12777/GTNIC-" target="_blank" rel="noopener noreferrer">Source code</a>
-          </p>
-        </div>
-        <img
-          src={`${import.meta.env.BASE_URL}work/manualmechanic.webp`}
-          width="1195"
-          height="743"
-          loading="lazy"
-          alt="ManualMechanic dashboard: a 3D factory floor with six pumps, one marked critical and one marked warning"
-        />
-      </article>
-
-      <h3 className="list-title">More projects</h3>
-      <ul className="projects">
-        {projects.map((p) => (
-          <li key={p.title}>
+        <article className="stacked" id="hmac">
+          <div className="feature-text split">
+            <h3>Did anyone change this message on the way?</h3>
             <div>
+              <p>
+                For our Data Security and Blockchain course, four of us built a sender and a
+                receiver on two Ubuntu machines. Each message carries an HMAC-SHA256 tag, a
+                timestamp and a one-time number. Our seven test cases all behaved as expected.
+              </p>
+              <p>Try to break it. The tags below are computed live in your browser.</p>
+            </div>
+          </div>
+          <HmacDemo theme={theme} />
+          <p className="stack">
+            Python, HMAC-SHA256, TCP sockets, tcpdump. Tagging a 100 KB message took 0.2 ms on
+            our test machine. The message itself is not encrypted, only protected from changes.
+          </p>
+        </article>
+
+        <article className="feature flip" id="alumisight">
+          <video controls preload="none" playsInline width="832" height="464" poster={`${base}video/alumisight-poster.webp`} aria-label="AlumiSight AI competition video, in Indonesian">
+            <source src={`${base}video/alumisight.mp4`} type="video/mp4" />
+          </video>
+          <div className="feature-text">
+            <h3>AlumiSight AI, top&nbsp;27 at COMPFEST&nbsp;18</h3>
+            <p>
+              A decision tool for aluminium plants. Upload production data and it forecasts
+              energy use, estimates cost per ton, flags odd spikes and suggests what to do next.
+            </p>
+            <p>
+              Our team of four entered it in the AI Innovation Challenge, held by Universitas
+              Indonesia. This is our competition video.
+            </p>
+            <p className="stack">FastAPI, Next.js, XGBoost, LightGBM, fine-tuned Qwen2.5</p>
+            <p><a href={`${links.github}/AIC`} target="_blank" rel="noopener noreferrer">Source code</a></p>
+          </div>
+        </article>
+
+        <article className="feature" id="manualmechanic">
+          <div className="feature-text">
+            <h3>ManualMechanic, an AI agent for maintenance teams</h3>
+            <p>
+              It watches hydraulic power units, suggests what might be failing, looks it up in
+              the manual and drafts a work order for a supervisor to approve.
+            </p>
+            <p>
+              We placed 11th at GTNIC 2026 as a team of two. I led the team and built the machine
+              learning. The prototype runs on simulated and stored readings.
+            </p>
+            <p className="stack">scikit-learn, FastAPI, Gemini, NestJS, React Three Fiber</p>
+            <p><a href={`${links.github}/GTNIC-`} target="_blank" rel="noopener noreferrer">Source code</a></p>
+          </div>
+          <img src={`${base}work/manualmechanic.webp`} width="1195" height="743" loading="lazy" alt="ManualMechanic dashboard: a 3D factory floor with six pumps, one critical and one with a warning" />
+        </article>
+
+        <h3 className="more-title">More projects</h3>
+        <ul className="projects">
+          {projects.map((p) => (
+            <li key={p.title} id={slug(p.title)}>
               <h4>{p.title}</h4>
-              <p className="meta">{p.context}{p.period && <><br />{p.period}</>}</p>
-            </div>
-            <div>
+              <p className="stack">{p.about}</p>
               <p>{p.description}</p>
               <p className="stack">{p.stack}</p>
-            </div>
-            {p.href && (
-              <a href={p.href} target="_blank" rel="noopener noreferrer" aria-label={`Source code for ${p.title}`}>Source code</a>
-            )}
-          </li>
-        ))}
-      </ul>
-      <p className="after-list">
-        More project files are in <a href={links.drive} target="_blank" rel="noopener noreferrer">my project folder on Google Drive</a>.
-      </p>
+              {p.href && <a href={p.href} target="_blank" rel="noopener noreferrer" aria-label={`Source code for ${p.title}`}>Source code</a>}
+            </li>
+          ))}
+        </ul>
+      </div>
     </section>
   );
 }

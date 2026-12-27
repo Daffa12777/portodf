@@ -1,40 +1,19 @@
-import { useState } from 'react';
-import { links } from '../data';
-
-const nav = [
-  ['#work', 'Work'],
-  ['#lab', 'CPS Lab'],
-  ['#background', 'Background'],
-  ['#contact', 'Contact'],
-];
-
 export default function Header({ theme, toggleTheme }) {
-  const [open, setOpen] = useState(false);
   const next = theme === 'light' ? 'dark' : 'light';
-
   return (
-    <header className="header">
-      <div className="wrap header-row">
-        <a href="#top" className="header-name">Daffa</a>
-        <button
-          type="button"
-          className="menu-button"
-          aria-expanded={open}
-          aria-controls="site-nav"
-          onClick={() => setOpen(!open)}
-        >
-          {open ? 'Close' : 'Menu'}
-        </button>
-        <nav id="site-nav" className={open ? 'nav open' : 'nav'} aria-label="Main">
-          {nav.map(([href, label]) => (
-            <a key={href} href={href} onClick={() => setOpen(false)}>{label}</a>
-          ))}
-          <a href={links.cv} target="_blank" rel="noopener noreferrer">CV</a>
-          <button type="button" onClick={toggleTheme} aria-label={`Switch to ${next} mode`}>
-            {next === 'dark' ? 'Dark' : 'Light'}
-          </button>
-        </nav>
-      </div>
+    <header className="header wrap">
+      <a href="#top" className="header-name">Daffa</a>
+      <nav aria-label="Main">
+        <a href="#work">Work</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <button type="button" className="theme" onClick={toggleTheme} aria-label={`Switch to ${next} mode`}>
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          {next === 'dark'
+            ? <path d="M20 14.5A8.5 8.5 0 0 1 9.500 4a8.500 8.500 0 1 0 10.500 10.500z" />
+            : <><circle cx="12" cy="12" r="4.200" /><path d="M12 2.500v2M12 19.500v2M2.500 12h2M19.500 12h2M5.300 5.300l1.400 1.400M17.300 17.300l1.400 1.400M5.300 18.700l1.400-1.400M17.300 6.700l1.400-1.400" /></>}
+        </svg>
+      </button>
     </header>
   );
 }
