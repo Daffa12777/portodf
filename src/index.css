@@ -11,6 +11,7 @@
   --bar: #9db8bf;
   --deep: #042330;
   --round: 0.5rem;
+  --pixel: #22313a;
 }
 
 [data-theme='dark'] {
@@ -24,6 +25,7 @@
   --on-accent: #06222c;
   --bar: #50727c;
   --deep: #03151d;
+  --pixel: #86a1ab;
 }
 
 /* Anything that sits on deep water uses these, in both themes. */
@@ -202,16 +204,39 @@ h4 { font-size: 1.1875rem; letter-spacing: -0.01em; }
 .about-intro { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 1.5rem clamp(2rem, 6vw, 5.5rem); }
 .about-intro > div { display: grid; gap: 1.2rem; max-width: 42rem; }
 .about-intro .actions { margin-top: 0.6rem; }
-.era { position: relative; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: center; gap: 2rem clamp(2rem, 6vw, 5.5rem); margin-top: clamp(3.5rem, 7vw, 5.5rem); }
-.era h3 { font-size: clamp(2.2rem, 4.4vw, 3.5rem); }
-.era h3 + p { margin-top: 0.7rem; }
-/* The line that leads from then to now */
-.era + .era::before { content: ''; position: absolute; left: calc((100% - clamp(2rem, 6vw, 5.5rem)) * 5 / 24); bottom: calc(100% + 0.75rem); height: calc(clamp(3.5rem, 7vw, 5.5rem) - 1.5rem); border-left: 2px solid var(--accent); }
-.pixel-photo { position: relative; overflow: hidden; border-radius: var(--round); background: var(--panel); }
-.pixel-photo img, .pixel-photo canvas { width: 100%; }
-/* Nothing shows until the pixels start */
-.pixel-photo:has(canvas:not([hidden])) img { opacity: 0; }
-.pixel-photo canvas { position: absolute; inset: 0; height: 100%; }
+/* Then and now. The photo is cut into slats that turn over one after another. */
+@property --turn { syntax: '<number>'; inherits: true; initial-value: 0; }
+.eras { position: relative; margin-top: clamp(3.5rem, 7vw, 5.5rem); }
+.era-stage { display: grid; gap: 2rem; }
+.era-text h3 { font-size: clamp(2.2rem, 4.4vw, 3.5rem); }
+.era-text h3 + p { margin-top: 0.7rem; }
+.era-photo { width: 100%; aspect-ratio: 522 / 702; border-radius: var(--round); object-fit: cover; }
+.turner { position: relative; display: flex; perspective: 1500px; }
+.slat { position: relative; flex: 1; transform-style: preserve-3d; transform: rotateY(calc(clamp(0, var(--turn) * 1.7 - var(--i) * 0.1, 1) * -180deg)); }
+.slat i { position: absolute; inset: 0 -0.4px; backface-visibility: hidden; background-size: 800% 100%; background-position: calc(var(--i) * 100% / 7) 0; }
+.slat i + i { transform: rotateY(180deg); }
+.slat:nth-of-type(1) i { border-radius: var(--round) 0 0 var(--round); }
+.slat:nth-of-type(8) i { border-radius: 0 var(--round) var(--round) 0; }
+/* Whole photos cover the slats at rest, so no seams show */
+.turner img { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; object-fit: cover; border-radius: var(--round); opacity: calc(1 - var(--turn) * 200); }
+.turner img + img { opacity: calc(var(--turn) * 200 - 199); }
+.era-line { position: absolute; inset: auto 0 -1.25rem; height: 2px; background: var(--line); }
+.era-line::after { content: ''; display: block; height: 100%; background: var(--accent); transform: scaleX(var(--turn)); transform-origin: left; }
+/* Phones and small windows: stacked, and the photo turns by itself when it comes into view. */
+.eras:not(.pinned) .era-line { display: none; }
+.eras:not(.pinned) .turner { transition: --turn 2.6s cubic-bezier(0.45, 0, 0.25, 1) 0.25s; }
+.eras:not(.pinned) .turner[data-seen] { --turn: 1; }
+/* Less motion asked for: a plain crossfade between the two photos. */
+.calm .slat { transform: none; }
+.calm .slat i + i { transform: none; opacity: var(--turn); }
+/* Wide windows: the stage holds still and scrolling turns the slats. */
+.eras.pinned { height: 250vh; }
+.pinned .era-stage { position: sticky; top: 0; height: 100svh; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-content: center; align-items: center; gap: 0 clamp(2rem, 6vw, 5.5rem); }
+.pinned .era-photo.first { display: none; }
+.pinned .turner { grid-column: 1; width: min(100%, calc(74svh * 522 / 702)); justify-self: center; }
+.pinned .era-text { grid-column: 2; grid-row: 1; }
+.pinned .era-text.then { opacity: calc(1 - var(--turn) * 2.3); translate: 0 calc(var(--turn) * -4rem); }
+.pinned .era-text.now { opacity: calc(var(--turn) * 2.3 - 1.2); translate: 0 calc((1 - var(--turn)) * 4rem); }
 .roles-title { margin-top: clamp(4.5rem, 9vw, 7rem); }
 .tools { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; margin-top: 1.75rem; border: 1px solid var(--line); border-radius: var(--round); overflow: hidden; background: var(--line); }
 .games { grid-template-columns: repeat(5, minmax(0, 1fr)); }
@@ -253,8 +278,6 @@ h4 { font-size: 1.1875rem; letter-spacing: -0.01em; }
   .readout div { grid-template-columns: minmax(0, 1fr); }
   .track figure { --tall: min(44svh, 16rem); }
   .track figcaption { max-width: 17rem; }
-  .era { grid-template-columns: minmax(0, 1fr); }
-  .era + .era::before { left: 50%; }
   .games { grid-template-columns: repeat(3, minmax(0, 1fr)); background: none; }
   .games li { outline: 1px solid var(--line); }
   .people-head { flex-wrap: wrap; }

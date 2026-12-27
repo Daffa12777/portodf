@@ -70,6 +70,7 @@ export const photos = [
   { file: 'open-lab-participants.webp', width: 1280, height: 960, title: 'Open Lab 2026', text: 'I was the event secretary, handling administration, documentation and letters.', alt: 'Open Lab participants and lab assistants in a Telkom University meeting hall' },
   { file: 'open-lab-team.webp', width: 960, height: 1280, title: 'The Open Lab team', text: 'With the prototypes we showed that day.', alt: 'Lab assistants around a table of project prototypes at Open Lab' },
   { file: 'cps-assistants.webp', width: 1560, height: 1040, title: 'CPS Laboratory assistants', text: 'I joined as a research assistant in June 2026.', alt: 'Group portrait of the CPS Laboratory assistants in khaki, white and maroon jackets' },
+  { file: 'imtekku-roadshow.webp', width: 1280, height: 960, title: 'IMTEKKU Roadshow', text: 'Our visit to SMAIT Al-Multazam 2.', alt: 'IMTEKKU members in front of a banner of university logos at SMAIT Al-Multazam 2' },
   { file: 'imtekku-makrab.webp', width: 1280, height: 718, title: 'IMTEKKU 2025/2026', text: 'Makrab, our bonding trip, with the board I served on as secretary.', alt: 'IMTEKKU board members in navy jackets on the steps of a villa among pine trees' },
 ];
 
@@ -127,4 +128,9 @@ export const childhood = [
   ['FIFA', 'ball'],
   ['Pou', 'bowl'],
   ['Clash of Clans', 'tower'],
+  ['Winning Eleven', 'cup'],
+  ['Need for Speed', 'flag'],
+  ['Guitar Hero', 'guitar'],
+  ['Downhill Domination', 'bike'],
+  ['Harvest Moon', 'sprout'],
 ];

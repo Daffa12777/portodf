@@ -1,10 +1,6 @@
-import { roles, links, tools, childhood } from '../data';
-import { Logo } from '../icons';
+import { roles, links } from '../data';
 import Accordion from './Accordion';
-import PixelIcon from './PixelIcon';
-import PixelPhoto from './PixelPhoto';
-
-const photo = (name) => `${import.meta.env.BASE_URL}photos/${name}.webp`;
+import Eras from './Eras';
 
 export default function About() {
   return (
@@ -29,31 +25,7 @@ export default function About() {
         </div>
       </div>
 
-      <div className="era">
-        <PixelPhoto src={photo('daffa-then')} alt="Daffa as a small boy, holding a microphone at a party" />
-        <div>
-          <h3 data-reveal="title">Then</h3>
-          <p data-reveal="rise">My first skills came from a controller and a phone screen.</p>
-          <ul className="tools games" data-reveal="cells">
-            {childhood.map(([name, icon], i) => (
-              <li key={name} style={{ '--i': i }}><PixelIcon name={icon} />{name}</li>
-            ))}
-          </ul>
-        </div>
-      </div>
-
-      <div className="era">
-        <PixelPhoto src={photo('daffa-now')} from={photo('daffa-then')} alt="Daffa today, at night on a road between tea fields" />
-        <div>
-          <h3 data-reveal="title">Now</h3>
-          <p data-reveal="rise">These are the tools I build with today.</p>
-          <ul className="tools" data-reveal="cells">
-            {tools.map((name, i) => (
-              <li key={name} style={{ '--i': i }}><Logo name={name} size={36} color />{name}</li>
-            ))}
-          </ul>
-        </div>
-      </div>
+      <Eras />
 
       <h3 className="roles-title" data-reveal="title">Experience and education</h3>
       <ul className="folds">

@@ -24,6 +24,7 @@ npm run dev
 | HMAC simulation | `src/hmac.js` (checks), `src/three/verify.js` (3D), `src/components/HmacDemo.jsx` |
 | Animation of one federated training round (Remotion) | `src/components/FederatedFilm.jsx` |
 | Technology logos, childhood game icons | `src/icons.jsx`, `src/components/PixelIcon.jsx` |
+| Then and now section | `src/components/Eras.jsx` |
 | Scroll entrances, pause button, calmer mode | `src/motion.js` |
 | Colours and layout | `src/index.css` |
 

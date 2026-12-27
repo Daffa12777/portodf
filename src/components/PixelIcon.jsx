@@ -1,5 +1,5 @@
 // Original pixel art, one character per pixel. A dot is empty.
-const palette = { k: '#22313a', w: '#f4f7f8', g: '#8fa3ab', b: '#3f8fd0', r: '#d9534a', y: '#f2b632', n: '#4fa35b', o: '#b06a3b', s: '#c9d6da' };
+const palette = { k: 'var(--pixel)', w: '#f4f7f8', g: '#8fa3ab', b: '#3f8fd0', r: '#d9534a', y: '#f2b632', n: '#4fa35b', o: '#b06a3b', s: '#c9d6da' };
 
 const art = {
   pad: [
@@ -21,6 +21,26 @@ const art = {
   tower: [
     '.......kyy......', '.......kyyy.....', '.......ky.......', '..kkk.kkkk.kkk..', '..kskkkssskksk..', '..kssssssssssk..', '..kkkkkkkkkkkk..',
     '...ksssssssgk...', '...kskksskkgk...', '...kskksskkgk...', '...ksssssssgk...', '...kssskkssgk...', '...ksskookkgk...', 'nnnkkkkookkkknnn',
+  ],
+  cup: [
+    '................', '...kkkkkkkkkk...', '.kkkyyyyyyyokkk.', '.k.kywyyyyyok.k.', '.k.kywyyyyyok.k.', '.kkkywyyyyyokkk.', '...kyyyyyyyok...',
+    '....kyyyyyok....', '.....kyyyok.....', '......kyok......', '......kyok......', '....kkkkkkkk....', '....kbbbbbbk....', '....kkkkkkkk....',
+  ],
+  flag: [
+    '..kk............', '..kkkkwwwkkk....', '..kkkkwwwkkkwww.', '..kwwwkkkwwwkkk.', '..kwwwkkkwwwkkk.', '..kkkkwwwkkkwww.', '..kkkkwwwkkkwww.',
+    '..kwwwkkkwwwkkk.', '..k...kkkwwwkkk.', '..k.............', '..k.............', '..k.............', '..k.............', '.ggggggggggggggg',
+  ],
+  guitar: [
+    '.............kk.', '............kyyk', '...........kkyyk', '..........kok.k.', '.........kok....', '........kok.....', '..kkk..kok......',
+    '.krrrkkokk......', '.krrrrokrrk.....', '..krrkkkrrk.....', '.krrrkgkrk......', '.krrwrrrrk......', '..krrrrkk.......', '...kkkk.........',
+  ],
+  bike: [
+    '................', '................', '...kkk....kk....', '....k......kk...', '....rrrrrrrr....', '...rr.....rr....', '..kkkk..r.kkkk..',
+    '.k.r..kr.k..r.k.', 'k..r...rk...r..k', 'k..ggggyk...g..k', 'k......kk......k', '.k....k..k....k.', '..kkkk....kkkk..', 'oooooooooooooooo',
+  ],
+  sprout: [
+    '................', '..kkk......kkk..', '.knnnkk..kknnnk.', '.knnnnnkknnnnnk.', '..knnnnkknnnnk..', '...kknnnnnnkk...', '.....kknnkk.....',
+    '......knnk......', '......knnk......', '......knnk......', '...kkkknnkkkk...', '.kkooooooooookk.', 'kooooooooooooook', 'kkkkkkkkkkkkkkkk',
   ],
 };
 
