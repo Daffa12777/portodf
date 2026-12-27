@@ -49,7 +49,7 @@ export function useScene(load, theme, callbacks) {
     };
   }, []);
 
-  useEffect(() => { scene.current?.setTheme(theme); }, [theme]);
+  useEffect(() => { scene.current?.setTheme?.(theme); }, [theme]);
 
   return { host, scene, state };
 }

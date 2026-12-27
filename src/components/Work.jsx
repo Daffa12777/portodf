@@ -38,8 +38,11 @@ export default function Work({ theme }) {
           </figure>
         </article>
 
-        <article className="stacked" id="hmac">
-          <div className="feature-text split">
+      </div>
+
+      <article className="deep" id="hmac">
+        <div className="wrap">
+          <div className="split">
             <h3>Did anyone change this message on the way?</h3>
             <div>
               <p>
@@ -47,16 +50,23 @@ export default function Work({ theme }) {
                 receiver on two Ubuntu machines. Each message carries an HMAC-SHA256 tag, a
                 timestamp and a one-time number. Our seven test cases all behaved as expected.
               </p>
-              <p>Try to break it. The tags below are computed live in your browser.</p>
+              <p>
+                Try to break it. The tags are computed live in your browser, and each bar on the
+                two machines is one byte of a tag.
+              </p>
             </div>
           </div>
-          <HmacDemo theme={theme} />
+        </div>
+        <HmacDemo theme={theme} />
+        <div className="wrap">
           <p className="stack">
             Python, HMAC-SHA256, TCP sockets, tcpdump. Tagging a 100 KB message took 0.2 ms on
             our test machine. The message itself is not encrypted, only protected from changes.
           </p>
-        </article>
+        </div>
+      </article>
 
+      <div className="wrap">
         <article className="feature flip" id="alumisight">
           <video controls preload="none" playsInline width="832" height="464" poster={`${base}video/alumisight-poster.webp`} aria-label="AlumiSight AI competition video, in Indonesian">
             <source src={`${base}video/alumisight.mp4`} type="video/mp4" />
@@ -97,10 +107,14 @@ export default function Work({ theme }) {
         <ul className="projects">
           {projects.map((p) => (
             <li key={p.title} id={slug(p.title)}>
-              <h4>{p.title}</h4>
-              <p className="stack">{p.about}</p>
-              <p>{p.description}</p>
-              <p className="stack">{p.stack}</p>
+              <div>
+                <h4>{p.title}</h4>
+                <p className="stack">{p.about}</p>
+              </div>
+              <div>
+                <p>{p.description}</p>
+                <p className="stack">{p.stack}</p>
+              </div>
               {p.href && <a href={p.href} target="_blank" rel="noopener noreferrer" aria-label={`Source code for ${p.title}`}>Source code</a>}
             </li>
           ))}

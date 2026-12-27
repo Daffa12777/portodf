@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { createKey, createPacket, verify } from '../hmac';
 import { useScene } from '../hooks/useScene';
 
-const load = () => import('../three/gates').then((m) => m.createGates);
+const load = () => import('../three/verify').then((m) => m.createVerify);
 
 const ORIGINAL = 'Transfer Rp100000 ke Budi';
 const TAMPERED = 'Transfer Rp900000 ke Budi';
@@ -61,10 +61,13 @@ export default function HmacDemo({ theme }) {
       onStep(failedAt < 0 ? { type: 'accepted' } : { type: 'rejected', gate: failedAt });
       return;
     }
+    const job = { message: sent.message, received: received.message, sent: sent.tag, computed: first.expected };
     scene.current.play({
+      ...job,
       failedAt: first.failedAt,
       tampered: id === 'changed',
-      then: second && { failedAt: second.failedAt },
+      late: id === 'late',
+      then: second && { ...job, failedAt: second.failedAt, repeat: true },
     });
   };
 
@@ -74,8 +77,8 @@ export default function HmacDemo({ theme }) {
 
   return (
     <div className="demo">
-      <div className={`demo-scene ${state}`} ref={host} role="img" aria-label="A message packet travelling through three checks between two computers" />
-      <div className="demo-panel">
+      <div className={`demo-scene ${state}`} ref={host} role="img" aria-label="A message packet travels through a glass conduit, past three scanners, from a sender to a receiver" />
+      <div className="demo-panel wrap">
         <div className="choices" role="group" aria-label="What happens to the message on the way">
           {scenarios.map((s) => (
             <button key={s.id} type="button" aria-pressed={active === s.id} onClick={() => send(s.id)}>{s.label}</button>
@@ -96,8 +99,8 @@ export default function HmacDemo({ theme }) {
         </ol>
         <dl className="readout">
           <div><dt>Message received</dt><dd>{packet?.message ?? ORIGINAL}</dd></div>
-          <div><dt>Tag from the sender</dt><dd>{packet ? packet.sent.slice(0, 24) : ''}</dd></div>
-          <div><dt>Tag the receiver computes</dt><dd className={packet && packet.sent !== packet.computed ? 'differs' : ''}>{packet ? packet.computed.slice(0, 24) : ''}</dd></div>
+          <div><dt>Tag from the sender</dt><dd>{packet ? packet.sent.slice(0, 32) : ''}</dd></div>
+          <div><dt>Tag the receiver computes</dt><dd className={packet && packet.sent !== packet.computed ? 'differs' : ''}>{packet ? packet.computed.slice(0, 32) : ''}</dd></div>
         </dl>
         <p className={`verdict ${result ? (result.ok ? 'ok' : 'bad') : ''}`} role="status">{result?.text ?? 'On its way…'}</p>
       </div>

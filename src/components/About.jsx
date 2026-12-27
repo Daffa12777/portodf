@@ -6,10 +6,10 @@ export default function About() {
       <div className="about-intro">
         <img
           src={`${import.meta.env.BASE_URL}photos/daffa.webp`}
-          width="625"
-          height="942"
+          width="522"
+          height="702"
           loading="lazy"
-          alt="Instant photo of Daffa at night on a road between tea fields"
+          alt="Daffa at night on a road between tea fields"
         />
         <div>
           <h2>About me</h2>

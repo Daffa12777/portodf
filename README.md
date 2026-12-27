@@ -19,8 +19,9 @@ npm run dev
 | The four large projects | `src/components/Work.jsx` |
 | Photos and video files | `public/photos/`, `public/video/` |
 | CV | Replace `public/CV-Muhammad-Daffa-Fadlurrahman.pdf`, keeping the file name |
-| 3D valley in the hero | `src/three/valley.js`, landmark labels in `src/components/Hero.jsx` |
-| HMAC simulation | `src/hmac.js` (checks), `src/three/gates.js` (3D), `src/components/HmacDemo.jsx` |
+| 3D fibre-optic cable in the hero | `src/three/cable.js` |
+| Water, light and reflections shared by both scenes | `src/three/kit.js` |
+| HMAC simulation | `src/hmac.js` (checks), `src/three/verify.js` (3D), `src/components/HmacDemo.jsx` |
 | Colours and layout | `src/index.css` |
 
-The 3D scenes pause when they are off screen, stay still for visitors who prefer reduced motion, and fall back to an image when WebGL is not available. The contact form sends email through [Web3Forms](https://web3forms.com).
+The 3D scenes pause when they are off screen, lower their resolution on slow devices, stay still for visitors who prefer reduced motion, and fall back to an image when WebGL is not available. The contact form sends email through [Web3Forms](https://web3forms.com).
