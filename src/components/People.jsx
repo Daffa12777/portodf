@@ -19,7 +19,7 @@ export default function People() {
     const measure = () => {
       const on = wide.matches && !calm;
       el.classList.toggle('pinned', on);
-      distance = on ? Math.max(0, track.current.scrollWidth - window.innerWidth) : 0;
+      distance = on ? Math.max(0, track.current.scrollWidth - document.documentElement.clientWidth) : 0;
       el.style.height = on ? `${window.innerHeight + distance}px` : '';
       if (!on) track.current.style.transform = '';
     };
