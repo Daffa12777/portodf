@@ -363,7 +363,7 @@ function buildCamera(scene) {
 }
 
 function buildPothole(scene) {
-  const z = -5;
+  const z = -10.5;
   const x = roadX(z) + 0.7;
   const shape = new THREE.Shape();
   for (let i = 0; i <= 14; i++) {
